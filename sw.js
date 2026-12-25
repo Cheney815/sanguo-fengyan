@@ -1,0 +1,3 @@
+const key='sanguo-iphone-1.0-'+new URL(self.registration.scope).pathname;
+self.addEventListener('install',e=>e.waitUntil(caches.open(key).then(c=>c.addAll(['index.html','app.webmanifest','icon.png','sheet0.png','sheet1.png','sheet2.png','sheet3.png']))))
+self.addEventListener('fetch',e=>{if(e.request.method==='GET')e.respondWith(caches.open(key).then(async c=>(await c.match(e.request.mode==='navigate'?'index.html':e.request))||fetch(e.request)))})

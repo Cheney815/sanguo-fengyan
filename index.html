@@ -1,0 +1,686 @@
+<!doctype html><html lang=zh-CN><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="三国志"><meta name="theme-color" content="#20140c"><link rel="apple-touch-icon" href="icon.png"><link rel="manifest" href="app.webmanifest"><title>三国志 · 烽烟录</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#101919;color:#f6e6c4;font:16px/1.5 "Microsoft YaHei",sans-serif;--gold:#f5c775;--border:#524937}button,select{font:inherit;color:inherit;background:#263532;border:1px solid #686044;cursor:pointer;border-radius:4px;padding:9px 14px;touch-action:manipulation}button:hover,select:hover,.on{border-color:#ffd783;color:#ffde94;background:#384637}button:active{transform:translateY(1px)}button:disabled{opacity:.45;cursor:default}.go{background:#edbd70;color:#34230f;font-weight:bold;border-color:#ffe197}.go:hover{background:#ffe0a0;color:#281c0f}small,p{color:#bdc6b6}small{font-size:13px}p{margin:8px 0 14px}h1,h2,h3,strong{font-family:STKaiti,KaiTi,serif;margin:0}h2,b{color:var(--gold)}h3{font-size:22px}canvas{image-rendering:pixelated;display:block}#app{max-width:1280px;margin:auto;padding:14px 22px}header,.row,nav{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}header{padding:6px 0 16px}header strong{font-size:26px;letter-spacing:5px}.seal{display:inline-block;background:#ab3d2f;border:1px solid #db7660;color:#ffe6b3;padding:2px 6px;font-size:12px;vertical-align:middle}.home{text-align:center;background:linear-gradient(#1f3335,transparent);border-top:1px solid #565342;padding:26px 3%}.home h1{font-size:clamp(46px,6vw,84px);letter-spacing:.22em;margin-right:-.22em;text-shadow:0 5px #603b27;color:#ffe0a2;line-height:1.18}.choose{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin:24px auto;max-width:1060px}article,aside,.panel{background:#192624;border:1px solid var(--border);padding:15px;border-radius:5px}article{padding:0 0 15px;overflow:hidden;text-align:left}article canvas{width:100%}article>div{padding:15px 16px 0}article h2{font-size:30px}article button{width:100%;margin-top:12px}article p{font-size:14px;min-height:42px}#board{width:100%;cursor:pointer;touch-action:manipulation}.layout{display:grid;grid-template-columns:minmax(0,1fr) 315px;gap:15px}aside{display:flex;flex-direction:column;gap:12px}#side{flex:1}.top{margin-bottom:12px}.line{border-top:1px solid var(--border);padding:9px 0}.bar{height:6px;background:#101918;margin:6px 0 12px}.bar div{background:#62bda6;height:100%}.wrap{display:flex;gap:6px;flex-wrap:wrap}.wrap button{padding:6px 9px;font-size:14px}.hint{background:#233331;color:#f3d295;padding:10px;min-height:44px}.info{padding-top:8px;font-size:14px;color:#b7c6b0}#feed{font-size:14px;min-height:44px;padding:7px 0;color:#dfc698}dialog{background:#192624;color:#f8e7c7;border:1px solid #9a7946;width:min(590px,94vw);max-height:90dvh;padding:24px;border-radius:6px}dialog::backdrop{background:#060e11cc}dialog h2{margin:2px 0 12px}dialog button{margin:4px 3px}dialog .go{margin-top:14px}.pill{color:#89d5c0;font-weight:bold}.red{color:#ff9482}#roster button{flex:1;padding:6px;min-width:64px}#roster small{display:block}#roster{margin-top:7px}main{min-width:0}
+@media(max-width:950px){#app{padding:8px}.layout{grid-template-columns:minmax(0,1fr) 238px;gap:8px}aside{padding:9px;gap:6px}body{font-size:14px}button{padding:7px}header{padding:0 0 6px}.choose{gap:9px}.home{padding:12px 0}article>div{padding:10px 8px 0}aside h3{font-size:18px}.top{margin-bottom:6px}}
+@media(max-width:579px){.layout,.choose{display:block}article{margin-bottom:12px;display:flex;align-items:center;padding:0}article canvas{width:42%;object-fit:cover;min-height:175px}article>div{width:58%;padding:8px}article h2{font-size:23px}article p{margin:4px 0;min-height:0;font-size:12px}article button{margin-top:4px;padding:4px}header strong{font-size:18px}header button{font-size:12px}small{font-size:12px}#roster button{min-width:44px;padding:4px 1px}aside{margin-top:6px}.info{font-size:12px}#feed{min-height:0}#side p{margin:3px 0}.line{padding:5px 0}.hint{min-height:0;padding:5px}.top h3{font-size:17px}header nav{gap:3px}}
+
+@media(orientation:landscape) and (max-height:560px) and (min-width:580px){
+ #app{padding:3px 9px}body{font-size:13px}header{padding:0 0 4px}header button,.wrap button{padding:4px 8px}header strong{font-size:16px}.top{margin-bottom:2px}.top h3{font-size:16px}
+ #board{max-height:calc(100dvh - 69px);width:auto;max-width:100%;margin:auto}
+ .layout:has(#board){grid-template-columns:minmax(0,1fr) 31vw}
+ .layout:has(#board) aside{max-height:calc(100dvh - 44px);overflow:auto;padding:5px;gap:6px}
+ #side .line{padding:4px 0}.info{display:none}.hint{padding:5px;min-height:0}.bar{margin:3px 0}#side small{font-size:12px}
+}
+body{background:radial-gradient(ellipse at 50% 24%,#51351b,#1b100b 80%) fixed;--gold:#ffda83;--border:#8c6634;color:#fff0cd}
+header{border-bottom:2px ridge #9c7742;margin-bottom:12px}
+header strong{color:#ffd78b;text-shadow:1px 2px #5d2913}
+.home{background:linear-gradient(180deg,#130b06aa,transparent);border:0}
+.home h1{letter-spacing:.13em;margin-right:-.13em;text-shadow:1px 3px #733323,0 6px 12px #080200}
+small,p{color:#d9c6a5}
+article,.panel,aside,dialog{background:linear-gradient(115deg,#402913,#201107 78%);border:3px double #a77a3a;box-shadow:inset 0 0 20px #150500,0 4px 12px #0b050477}
+article canvas,.heroPic,.bust,button canvas,#board{image-rendering:auto}
+article canvas{border-bottom:2px solid #ac783c}
+button{background:linear-gradient(#51351c,#1e1009);border:1px solid #a98550;box-shadow:inset 0 0 0 2px #190d0755;text-shadow:0 1px 1px black}
+button:hover,.on{border-color:#ffdf9f;color:#ffe5ac;background:linear-gradient(#853722,#36160f)}
+button.go{color:#ffeda9;background:linear-gradient(#a92f19,#5c1009 68%,#811505);border:3px double #ffbf55;font-weight:bold;font-size:17px}
+button.go:hover{background:#ae3719;color:white}
+.line{border-color:#785328}
+.pill{color:#e8c66f}
+.hint{background:#10090499;color:#efd29b;border-top:1px solid #754d22}
+.info{color:#bfad90}
+#board{outline:2px solid #9c7535;box-shadow:0 0 0 5px #261507;margin-bottom:12px}
+#roster button{background:linear-gradient(#2a4148,#0e202b);border-color:#917247}
+#roster .on{background:#a35323;border-color:#ffd069}
+#roster small{color:#88ec91}
+.bust{display:block;width:100%;max-height:176px;background:radial-gradient(#986635,#150e09 83%);border:2px ridge #b9934b;margin-bottom:9px;object-fit:contain}
+.heroPic{width:110px;float:right;background:radial-gradient(#715028,transparent);margin:0 0 6px 12px}
+.meter{height:8px;background:#180c04;border:1px solid #654923}
+.meter span{display:block;height:100%;background:linear-gradient(#82db63,#247931)}
+.troops{display:grid;grid-template-columns:repeat(auto-fill,minmax(117px,1fr));gap:8px;margin:14px 0}
+.troops button{padding:6px;background:#170d06;border:2px solid #573c1c}
+.troops button.on{background:linear-gradient(#3e1008,#240d08 74%,#65150b);border-color:#bf4726}
+.troops button:hover{border-color:#ffd369}
+.troops small{color:#99dd6b}
+#previewStats{font-size:14px}
+#previewStats>div{display:grid;align-items:center;grid-template-columns:44px auto 36px;gap:6px}
+@media(max-width:579px){.bust{float:right;width:75px;margin:0 0 3px 10px}.troops{grid-template-columns:repeat(3,1fr)}.troops button{min-width:0}.troops button canvas{max-width:100%}.heroPic{width:80px}}
+@media(max-height:600px) and (orientation:landscape){header{margin-bottom:2px}.bust{float:right;width:64px;margin:0 0 3px 5px}.layout:has(#board) aside{max-height:calc(100dvh - 48px)}#board{max-height:calc(100dvh - 83px)}button.go{font-size:14px}}
+
+@media(min-width:960px){.layout:has(.troops) aside{position:sticky;top:6px;align-self:start;gap:6px}.layout:has(.troops) aside p{margin:0}.layout:has(.troops) .bust{max-height:144px}.troops{max-height:52vh;overflow:auto}}
+@media(max-height:560px) and (orientation:landscape){.layout:has(#board) aside{overflow:hidden;display:flex;padding:5px}#side{overflow:auto;min-height:0}#side .hint{display:none}#side .row{gap:2px}#side .bar{margin:2px 0}#side small{font-size:11px}.layout:has(#board) aside>.wrap{flex-shrink:0;gap:2px;justify-content:space-between}.layout:has(#board) aside button{font-size:12px;padding:4px 5px}.bust{max-width:54px}.troops{grid-template-columns:repeat(auto-fill,minmax(100px,1fr))}}
+
+
+body{padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);-webkit-text-size-adjust:100%;-webkit-user-select:none;user-select:none}
+button,canvas{touch-action:manipulation;-webkit-touch-callout:none}
+dialog{max-width:calc(96vw - env(safe-area-inset-left) - env(safe-area-inset-right));max-height:85dvh;overflow:auto}
+@media(orientation:landscape) and (max-height:560px){
+body{--usable:calc(100dvh - env(safe-area-inset-bottom) - env(safe-area-inset-top))}
+#board{display:block;width:min(100%,calc((var(--usable) - 83px)*1.5));height:auto;max-height:none;margin:4px auto 6px}
+.layout:has(#board) aside{max-height:calc(var(--usable) - 48px)}
+.layout:has(#board) aside button{min-height:30px}
+#side{overscroll-behavior:contain}
+}
+</style>
+<div id=app></div><dialog id=dlg></dialog>
+
+
+
+<script type="application/json" id="campaigns">[
+[
+{"zone":"北","chapter":"讨董起兵","intro":"黄巾军围攻颍川，曹操率骑兵赶赴长社。","name":"颍川黄巾","boss":"先锋官","goal":"歼敌","brief":"风正急，敌阵已乱，随我夹击！","after":"曹操：各部收兵，查点粮草。"},
+{"zone":"北","chapter":"讨董起兵","intro":"军报 · 陈留讨董。北地开阔，慎防敌骑迂回后阵。","name":"陈留讨董","boss":"先锋官","goal":"斩将","brief":"擒贼先擒王，击溃敌军主将！","after":"曹操：敌将败走，追兵已撤。"},
+{"zone":"北","chapter":"讨董起兵","intro":"军报 · 汜水夺关。北地开阔，慎防敌骑迂回后阵。","name":"汜水夺关","boss":"先锋官","goal":"坚守","brief":"援军六回合后到达，务必留住一支队伍！","after":"曹操：援兵已至，营寨保住了。"},
+{"zone":"北","chapter":"讨董起兵","intro":"军报 · 虎牢破阵。北地开阔，慎防敌骑迂回后阵。","name":"虎牢破阵","boss":"先锋官","goal":"歼敌","brief":"趁敌营未稳，逐一击破。","after":"曹操：此地已定，整军再进。"},
+{"zone":"北","chapter":"讨董起兵","intro":"军报 · 荥阳追兵。北地开阔，慎防敌骑迂回后阵。","name":"荥阳追兵","boss":"徐荣","goal":"斩将","brief":"此役关乎全局，直取徐荣！","after":"曹操：此战告捷，诸军论功行赏！"},
+{"zone":"北","chapter":"兖州争夺","intro":"西凉军败退，兖州却有变。先保住乡民，再回兵濮阳。","name":"东郡救援","boss":"先锋官","goal":"歼敌","brief":"先探清敌阵，两翼不可冒进。","after":"曹操：各部收兵，查点粮草。"},
+{"zone":"北","chapter":"兖州争夺","intro":"军报 · 兖州收兵。北地开阔，慎防敌骑迂回后阵。","name":"兖州收兵","boss":"先锋官","goal":"斩将","brief":"擒贼先擒王，击溃敌军主将！","after":"曹操：敌将败走，追兵已撤。"},
+{"zone":"北","chapter":"兖州争夺","intro":"军报 · 濮阳火夜。北地开阔，慎防敌骑迂回后阵。","name":"濮阳火夜","boss":"先锋官","goal":"坚守","brief":"援军六回合后到达，务必留住一支队伍！","after":"曹操：援兵已至，营寨保住了。"},
+{"zone":"北","chapter":"兖州争夺","intro":"军报 · 定陶伏骑。北地开阔，慎防敌骑迂回后阵。","name":"定陶伏骑","boss":"先锋官","goal":"歼敌","brief":"趁敌营未稳，逐一击破。","after":"曹操：此地已定，整军再进。"},
+{"zone":"北","chapter":"兖州争夺","intro":"军报 · 下邳围城。北地开阔，慎防敌骑迂回后阵。","name":"下邳围城","boss":"吕布","goal":"斩将","brief":"此役关乎全局，直取吕布！","after":"曹操：此战告捷，诸军论功行赏！"},
+{"zone":"北","chapter":"官渡决胜","intro":"袁军粮多兵广。若能截断乌巢粮道，便有以少胜多的机会。","name":"白马解围","boss":"先锋官","goal":"歼敌","brief":"先探清敌阵，两翼不可冒进。","after":"曹操：各部收兵，查点粮草。"},
+{"zone":"北","chapter":"官渡决胜","intro":"军报 · 延津诱敌。北地开阔，慎防敌骑迂回后阵。","name":"延津诱敌","boss":"先锋官","goal":"斩将","brief":"擒贼先擒王，击溃敌军主将！","after":"曹操：敌将败走，追兵已撤。"},
+{"zone":"北","chapter":"官渡决胜","intro":"军报 · 官渡拒守。北地开阔，慎防敌骑迂回后阵。","name":"官渡拒守","boss":"先锋官","goal":"坚守","brief":"援军六回合后到达，务必留住一支队伍！","after":"曹操：援兵已至，营寨保住了。"},
+{"zone":"北","chapter":"官渡决胜","intro":"军报 · 乌巢劫粮。北地开阔，慎防敌骑迂回后阵。","name":"乌巢劫粮","boss":"先锋官","goal":"歼敌","brief":"趁敌营未稳，逐一击破。","after":"曹操：此地已定，整军再进。"},
+{"zone":"北","chapter":"官渡决胜","intro":"军报 · 仓亭破军。北地开阔，慎防敌骑迂回后阵。","name":"仓亭破军","boss":"袁绍","goal":"斩将","brief":"此役关乎全局，直取袁绍！","after":"曹操：官渡既解，河北诸郡将各自为谋。先给降卒分粮。"},
+{"zone":"北","chapter":"北境归心","intro":"袁氏兄弟争权，北边骑兵又跨过长城。沿途屯粮，轻骑北上。","name":"黎阳渡口","boss":"先锋官","goal":"歼敌","brief":"先探清敌阵，两翼不可冒进。","after":"曹操：各部收兵，查点粮草。"},
+{"zone":"北","chapter":"北境归心","intro":"军报 · 邺城水门。北地开阔，慎防敌骑迂回后阵。","name":"邺城水门","boss":"先锋官","goal":"斩将","brief":"擒贼先擒王，击溃敌军主将！","after":"曹操：敌将败走，追兵已撤。"},
+{"zone":"北","chapter":"北境归心","intro":"军报 · 南皮追击。北地开阔，慎防敌骑迂回后阵。","name":"南皮追击","boss":"先锋官","goal":"坚守","brief":"援军六回合后到达，务必留住一支队伍！","after":"曹操：援兵已至，营寨保住了。"},
+{"zone":"北","chapter":"北境归心","intro":"军报 · 易京残垒。北地开阔，慎防敌骑迂回后阵。","name":"易京残垒","boss":"先锋官","goal":"歼敌","brief":"趁敌营未稳，逐一击破。","after":"曹操：此地已定，整军再进。"},
+{"zone":"北","chapter":"北境归心","intro":"军报 · 白狼山口。北地开阔，慎防敌骑迂回后阵。","name":"白狼山口","boss":"蹋顿","goal":"斩将","brief":"此役关乎全局，直取蹋顿！","after":"曹操：此战告捷，诸军论功行赏！"},
+{"zone":"水","chapter":"江汉风雷","intro":"荆州水军新附。南船北马如何配合，要到江面上才见分晓。","name":"新野疑火","boss":"先锋官","goal":"歼敌","brief":"先探清敌阵，两翼不可冒进。","after":"曹操：各部收兵，查点粮草。"},
+{"zone":"水","chapter":"江汉风雷","intro":"军报 · 襄阳接防。江岸浅滩可涉，深水需从桥上通过。","name":"襄阳接防","boss":"先锋官","goal":"斩将","brief":"擒贼先擒王，击溃敌军主将！","after":"曹操：敌将败走，追兵已撤。"},
+{"zone":"水","chapter":"江汉风雷","intro":"军报 · 长坂急追。江岸浅滩可涉，深水需从桥上通过。","name":"长坂急追","boss":"先锋官","goal":"坚守","brief":"援军六回合后到达，务必留住一支队伍！","after":"曹操：援兵已至，营寨保住了。"},
+{"zone":"水","chapter":"江汉风雷","intro":"军报 · 江陵练兵。江岸浅滩可涉，深水需从桥上通过。","name":"江陵练兵","boss":"先锋官","goal":"歼敌","brief":"趁敌营未稳，逐一击破。","after":"曹操：此地已定，整军再进。"},
+{"zone":"水","chapter":"江汉风雷","intro":"军报 · 赤壁逆风。江岸浅滩可涉，深水需从桥上通过。","name":"赤壁逆风","boss":"周瑜","goal":"斩将","brief":"此役关乎全局，直取周瑜！","after":"曹操：赤壁火势已起，传令各营，护住退往华容的路！"},
+{"zone":"西","chapter":"关陇烽烟","intro":"江上受挫，西凉铁骑趁机压境。先夺渡口，再扼住关隘。","name":"潼关拒马","boss":"先锋官","goal":"歼敌","brief":"先探清敌阵，两翼不可冒进。","after":"曹操：各部收兵，查点粮草。"},
+{"zone":"西","chapter":"关陇烽烟","intro":"军报 · 蒲坂偷渡。关隘能挡箭，重步兵穿过黄土地较慢。","name":"蒲坂偷渡","boss":"先锋官","goal":"斩将","brief":"擒贼先擒王，击溃敌军主将！","after":"曹操：敌将败走，追兵已撤。"},
+{"zone":"西","chapter":"关陇烽烟","intro":"渭河两岸尘土蔽日，敌军的粮车就藏在谷口。","name":"渭北截粮","boss":"先锋官","goal":"坚守","brief":"援军六回合后到达，务必留住一支队伍！","after":"曹操：援兵已至，营寨保住了。"},
+{"zone":"西","chapter":"关陇烽烟","intro":"军报 · 冀城外援。关隘能挡箭，重步兵穿过黄土地较慢。","name":"冀城外援","boss":"先锋官","goal":"歼敌","brief":"趁敌营未稳，逐一击破。","after":"曹操：此地已定，整军再进。"},
+{"zone":"山","chapter":"关陇烽烟","intro":"守军合兵于汉中，马超正领着西凉铁骑来援。","name":"汉中夺隘","boss":"马超","goal":"斩将","brief":"此役关乎全局，直取马超！","after":"曹操：此战告捷，诸军论功行赏！"},
+{"zone":"山","chapter":"剑阁问蜀","intro":"魏军越过秦岭，汉中守将仍在坚守。蜀军主力已退至成都。","name":"定军夺峰","boss":"先锋官","goal":"歼敌","brief":"先探清敌阵，两翼不可冒进。","after":"曹操：各部收兵，查点粮草。"},
+{"zone":"山","chapter":"剑阁问蜀","intro":"军报 · 汉水争舟。山路难行，步卒比骑兵更利于抢占高处。","name":"汉水争舟","boss":"先锋官","goal":"斩将","brief":"擒贼先擒王，击溃敌军主将！","after":"曹操：敌将败走，追兵已撤。"},
+{"zone":"山","chapter":"剑阁问蜀","intro":"军报 · 葭萌夜袭。山路难行，步卒比骑兵更利于抢占高处。","name":"葭萌夜袭","boss":"先锋官","goal":"坚守","brief":"援军六回合后到达，务必留住一支队伍！","after":"曹操：援兵已至，营寨保住了。"},
+{"zone":"山","chapter":"剑阁问蜀","intro":"军报 · 剑阁开道。山路难行，步卒比骑兵更利于抢占高处。","name":"剑阁开道","boss":"先锋官","goal":"歼敌","brief":"趁敌营未稳，逐一击破。","after":"曹操：此地已定，整军再进。"},
+{"zone":"山","chapter":"剑阁问蜀","intro":"军报 · 成都决战。山路难行，步卒比骑兵更利于抢占高处。","name":"成都决战","boss":"刘备","goal":"斩将","brief":"此役关乎全局，直取刘备！","after":"曹操：玄德，记得青梅煮酒那日么？今日成都城头，终见分晓。"},
+{"zone":"水","chapter":"江东归帆","intro":"江东陈兵合肥城下。先收复官道，再把援军送进城。","name":"合肥出击","boss":"先锋官","goal":"歼敌","brief":"先探清敌阵，两翼不可冒进。","after":"曹操：各部收兵，查点粮草。"},
+{"zone":"水","chapter":"江东归帆","intro":"军报 · 濡须截援。江岸浅滩可涉，深水需从桥上通过。","name":"濡须截援","boss":"先锋官","goal":"斩将","brief":"擒贼先擒王，击溃敌军主将！","after":"曹操：敌将败走，追兵已撤。"},
+{"zone":"水","chapter":"江东归帆","intro":"军报 · 石亭伏兵。江岸浅滩可涉，深水需从桥上通过。","name":"石亭伏兵","boss":"先锋官","goal":"坚守","brief":"援军六回合后到达，务必留住一支队伍！","after":"曹操：援兵已至，营寨保住了。"},
+{"zone":"水","chapter":"江东归帆","intro":"军报 · 牛渚抢渡。江岸浅滩可涉，深水需从桥上通过。","name":"牛渚抢渡","boss":"先锋官","goal":"歼敌","brief":"趁敌营未稳，逐一击破。","after":"曹操：此地已定，整军再进。"},
+{"zone":"水","chapter":"江东归帆","intro":"军报 · 建业决战。江岸浅滩可涉，深水需从桥上通过。","name":"建业决战","boss":"孙权","goal":"斩将","brief":"此役关乎全局，直取孙权！","after":"曹操：建业虽下，洛阳的急报却到了。点齐亲骑，星夜北还！"},
+{"zone":"中","chapter":"高平陵风云","intro":"架空终章。司马氏父子封锁洛阳，以天子之名调动禁军。你必须亲自回师。","name":"许都急诏","boss":"先锋官","goal":"歼敌","brief":"先探清敌阵，两翼不可冒进。","after":"曹操：各部收兵，查点粮草。"},
+{"zone":"中","chapter":"高平陵风云","intro":"军报 · 洛水夺桥。官道与林地交错，留心桥头伏兵。","name":"洛水夺桥","boss":"先锋官","goal":"斩将","brief":"擒贼先擒王，击溃敌军主将！","after":"曹操：敌将败走，追兵已撤。"},
+{"zone":"中","chapter":"高平陵风云","intro":"军报 · 东门兵变。官道与林地交错，留心桥头伏兵。","name":"东门兵变","boss":"先锋官","goal":"坚守","brief":"援军六回合后到达，务必留住一支队伍！","after":"曹操：援兵已至，营寨保住了。"},
+{"zone":"中","chapter":"高平陵风云","intro":"军报 · 宫城夜战。官道与林地交错，留心桥头伏兵。","name":"宫城夜战","boss":"先锋官","goal":"歼敌","brief":"趁敌营未稳，逐一击破。","after":"曹操：此地已定，整军再进。"},
+{"zone":"中","chapter":"高平陵风云","intro":"司马懿父子封锁洛阳，禁军分守陵前要道。","name":"高平陵决战","boss":"司马懿","goal":"破司马氏","brief":"先断师、昭两翼，莫让仲达脱身。","after":"曹操：此战告捷，诸军论功行赏！"}
+],
+[
+{"zone":"北","chapter":"桃园举义","intro":"涿郡百姓避乱南行。你与关张兄弟从乡勇中挑选出第一队人马。","name":"涿郡初阵","boss":"先锋官","goal":"歼敌","brief":"先探清敌阵，两翼不可冒进。","after":"刘备：各部收兵，查点粮草。"},
+{"zone":"北","chapter":"桃园举义","intro":"军报 · 颍川救火。北地开阔，慎防敌骑迂回后阵。","name":"颍川救火","boss":"先锋官","goal":"斩将","brief":"擒贼先擒王，击溃敌军主将！","after":"刘备：敌将败走，追兵已撤。"},
+{"zone":"北","chapter":"桃园举义","intro":"刘备奉书北访公孙瓒，途中遇见一名白马义士。","name":"北访公孙瓒","boss":"先锋官","goal":"斩将","brief":"解了关口之围，子龙去留，听凭他自己。","after":"赵云：公孙将军已允我自择去处。玄德公心系百姓，云愿相随！","speaker":"公孙瓒"},
+{"zone":"北","chapter":"桃园举义","intro":"军报 · 界桥援兵。北地开阔，慎防敌骑迂回后阵。","name":"界桥援兵","boss":"先锋官","goal":"歼敌","brief":"趁敌营未稳，逐一击破。","after":"刘备：此地已定，整军再进。"},
+{"zone":"北","chapter":"桃园举义","intro":"军报 · 平原立足。北地开阔，慎防敌骑迂回后阵。","name":"平原立足","boss":"张角","goal":"斩将","brief":"此役关乎全局，直取张宝！","after":"刘备：此战告捷，诸军论功行赏！"},
+{"zone":"中","chapter":"徐州寄旅","intro":"徐州遭围，北面又有并州铁骑。护送百姓撤离比追敌更重要。","name":"北海驰援","boss":"先锋官","goal":"歼敌","brief":"先探清敌阵，两翼不可冒进。","after":"刘备：各部收兵，查点粮草。"},
+{"zone":"中","chapter":"徐州寄旅","intro":"军报 · 郯城拒敌。官道与林地交错，留心桥头伏兵。","name":"郯城拒敌","boss":"先锋官","goal":"斩将","brief":"擒贼先擒王，击溃敌军主将！","after":"刘备：敌将败走，追兵已撤。"},
+{"zone":"中","chapter":"徐州寄旅","intro":"军报 · 小沛扎营。官道与林地交错，留心桥头伏兵。","name":"小沛扎营","boss":"先锋官","goal":"坚守","brief":"援军六回合后到达，务必留住一支队伍！","after":"刘备：援兵已至，营寨保住了。"},
+{"zone":"中","chapter":"徐州寄旅","intro":"军报 · 辕门疑兵。官道与林地交错，留心桥头伏兵。","name":"辕门疑兵","boss":"先锋官","goal":"歼敌","brief":"趁敌营未稳，逐一击破。","after":"刘备：此地已定，整军再进。"},
+{"zone":"中","chapter":"徐州寄旅","intro":"军报 · 下邳突围。官道与林地交错，留心桥头伏兵。","name":"下邳突围","boss":"吕布","goal":"斩将","brief":"此役关乎全局，直取吕布！","after":"刘备：此战告捷，诸军论功行赏！"},
+{"zone":"中","chapter":"孤军南下","intro":"衣带诏事泄，故人四散。沿汝水寻回旧部，前往荆州。","name":"许田脱险","boss":"先锋官","goal":"歼敌","brief":"先探清敌阵，两翼不可冒进。","after":"刘备：各部收兵，查点粮草。"},
+{"zone":"中","chapter":"孤军南下","intro":"军报 · 徐州再战。官道与林地交错，留心桥头伏兵。","name":"徐州再战","boss":"先锋官","goal":"斩将","brief":"擒贼先擒王，击溃敌军主将！","after":"刘备：敌将败走，追兵已撤。"},
+{"zone":"中","chapter":"孤军南下","intro":"军报 · 汝南会师。官道与林地交错，留心桥头伏兵。","name":"汝南会师","boss":"先锋官","goal":"坚守","brief":"援军六回合后到达，务必留住一支队伍！","after":"刘备：援兵已至，营寨保住了。"},
+{"zone":"中","chapter":"孤军南下","intro":"军报 · 古城聚义。官道与林地交错，留心桥头伏兵。","name":"古城聚义","boss":"先锋官","goal":"歼敌","brief":"趁敌营未稳，逐一击破。","after":"刘备：此地已定，整军再进。"},
+{"zone":"中","chapter":"孤军南下","intro":"军报 · 隆中解围。官道与林地交错，留心桥头伏兵。","name":"隆中解围","boss":"夏侯渊","goal":"斩将","brief":"此役关乎全局，直取夏侯渊！","after":"诸葛亮：北军势盛，当据险而守。亮愿为主公筹谋。"},
+{"zone":"水","chapter":"携民渡江","intro":"曹军日夜追赶。挡住追骑，给船队争取过江的时间。","name":"博望伏兵","boss":"先锋官","goal":"歼敌","brief":"先探清敌阵，两翼不可冒进。","after":"刘备：各部收兵，查点粮草。"},
+{"zone":"水","chapter":"携民渡江","intro":"军报 · 樊城撤离。江岸浅滩可涉，深水需从桥上通过。","name":"樊城撤离","boss":"先锋官","goal":"斩将","brief":"擒贼先擒王，击溃敌军主将！","after":"刘备：敌将败走，追兵已撤。"},
+{"zone":"水","chapter":"携民渡江","intro":"军报 · 新野空营。江岸浅滩可涉，深水需从桥上通过。","name":"新野空营","boss":"先锋官","goal":"坚守","brief":"援军六回合后到达，务必留住一支队伍！","after":"刘备：援兵已至，营寨保住了。"},
+{"zone":"水","chapter":"携民渡江","intro":"军报 · 长坂救援。江岸浅滩可涉，深水需从桥上通过。","name":"长坂救援","boss":"先锋官","goal":"歼敌","brief":"趁敌营未稳，逐一击破。","after":"刘备：此地已定，整军再进。"},
+{"zone":"水","chapter":"携民渡江","intro":"军报 · 汉津渡口。江岸浅滩可涉，深水需从桥上通过。","name":"汉津渡口","boss":"曹仁","goal":"斩将","brief":"此役关乎全局，直取曹仁！","after":"刘备：此战告捷，诸军论功行赏！"},
+{"zone":"水","chapter":"荆南立业","intro":"趁两军主力相持，先取江南四郡，以一城一寨积攒根基。","name":"赤壁截船","boss":"先锋官","goal":"歼敌","brief":"先探清敌阵，两翼不可冒进。","after":"刘备：各部收兵，查点粮草。"},
+{"zone":"水","chapter":"荆南立业","intro":"军报 · 武陵破寨。江岸浅滩可涉，深水需从桥上通过。","name":"武陵破寨","boss":"先锋官","goal":"斩将","brief":"擒贼先擒王，击溃敌军主将！","after":"刘备：敌将败走，追兵已撤。"},
+{"zone":"水","chapter":"荆南立业","intro":"军报 · 桂阳取道。江岸浅滩可涉，深水需从桥上通过。","name":"桂阳取道","boss":"先锋官","goal":"坚守","brief":"援军六回合后到达，务必留住一支队伍！","after":"刘备：援兵已至，营寨保住了。"},
+{"zone":"水","chapter":"荆南立业","intro":"军报 · 零陵夺营。江岸浅滩可涉，深水需从桥上通过。","name":"零陵夺营","boss":"先锋官","goal":"歼敌","brief":"趁敌营未稳，逐一击破。","after":"刘备：此地已定，整军再进。"},
+{"zone":"水","chapter":"荆南立业","intro":"老将黄忠守长沙，战后若能招降，南征可添一员虎将。","name":"长沙会战","boss":"黄忠","goal":"斩将","brief":"黄老将军箭术精湛，莫在他三格之内列阵！","after":"黄忠：将军刀下留情，长沙既定，黄忠愿效犬马之劳。"},
+{"zone":"山","chapter":"蜀道开疆","intro":"西川道路险峻。拿下涪城粮仓，才能穿过山谷抵达成都。","name":"入蜀栈道","boss":"先锋官","goal":"歼敌","brief":"先探清敌阵，两翼不可冒进。","after":"刘备：各部收兵，查点粮草。"},
+{"zone":"山","chapter":"蜀道开疆","intro":"军报 · 涪城粮仓。山路难行，步卒比骑兵更利于抢占高处。","name":"涪城粮仓","boss":"先锋官","goal":"斩将","brief":"擒贼先擒王，击溃敌军主将！","after":"刘备：敌将败走，追兵已撤。"},
+{"zone":"山","chapter":"蜀道开疆","intro":"军报 · 落凤坡。山路难行，步卒比骑兵更利于抢占高处。","name":"落凤坡","boss":"先锋官","goal":"坚守","brief":"援军六回合后到达，务必留住一支队伍！","after":"刘备：援兵已至，营寨保住了。"},
+{"zone":"山","chapter":"蜀道开疆","intro":"军报 · 雒城攻守。山路难行，步卒比骑兵更利于抢占高处。","name":"雒城攻守","boss":"先锋官","goal":"歼敌","brief":"趁敌营未稳，逐一击破。","after":"刘备：此地已定，整军再进。"},
+{"zone":"山","chapter":"蜀道开疆","intro":"军报 · 成都受降。山路难行，步卒比骑兵更利于抢占高处。","name":"成都受降","boss":"刘璋","goal":"斩将","brief":"此役关乎全局，直取刘璋！","after":"刘备：此战告捷，诸军论功行赏！"},
+{"zone":"山","chapter":"汉中争雄","intro":"汉中是益州北门。以山岭掩护伏兵，争夺定军山上的制高点。","name":"葭萌关口","boss":"先锋官","goal":"歼敌","brief":"先探清敌阵，两翼不可冒进。","after":"刘备：各部收兵，查点粮草。"},
+{"zone":"山","chapter":"汉中争雄","intro":"军报 · 瓦口隘道。山路难行，步卒比骑兵更利于抢占高处。","name":"瓦口隘道","boss":"先锋官","goal":"斩将","brief":"擒贼先擒王，击溃敌军主将！","after":"刘备：敌将败走，追兵已撤。"},
+{"zone":"山","chapter":"汉中争雄","intro":"军报 · 米仓运粮。山路难行，步卒比骑兵更利于抢占高处。","name":"米仓运粮","boss":"先锋官","goal":"坚守","brief":"援军六回合后到达，务必留住一支队伍！","after":"刘备：援兵已至，营寨保住了。"},
+{"zone":"山","chapter":"汉中争雄","intro":"军报 · 汉水背阵。山路难行，步卒比骑兵更利于抢占高处。","name":"汉水背阵","boss":"先锋官","goal":"歼敌","brief":"趁敌营未稳，逐一击破。","after":"刘备：此地已定，整军再进。"},
+{"zone":"山","chapter":"汉中争雄","intro":"军报 · 定军山。山路难行，步卒比骑兵更利于抢占高处。","name":"定军山","boss":"夏侯渊","goal":"斩将","brief":"此役关乎全局，直取夏侯渊！","after":"刘备：此战告捷，诸军论功行赏！"},
+{"zone":"水","chapter":"重夺荆州","intro":"架空分支。荆州急报送到，你选择先平东线，沿江东进。","name":"公安驰援","boss":"先锋官","goal":"歼敌","brief":"先探清敌阵，两翼不可冒进。","after":"刘备：各部收兵，查点粮草。"},
+{"zone":"水","chapter":"重夺荆州","intro":"军报 · 江陵夺门。江岸浅滩可涉，深水需从桥上通过。","name":"江陵夺门","boss":"先锋官","goal":"斩将","brief":"擒贼先擒王，击溃敌军主将！","after":"刘备：敌将败走，追兵已撤。"},
+{"zone":"水","chapter":"重夺荆州","intro":"军报 · 夷陵破围。江岸浅滩可涉，深水需从桥上通过。","name":"夷陵破围","boss":"先锋官","goal":"坚守","brief":"援军六回合后到达，务必留住一支队伍！","after":"刘备：援兵已至，营寨保住了。"},
+{"zone":"水","chapter":"重夺荆州","intro":"军报 · 武昌渡江。江岸浅滩可涉，深水需从桥上通过。","name":"武昌渡江","boss":"先锋官","goal":"歼敌","brief":"趁敌营未稳，逐一击破。","after":"刘备：此地已定，整军再进。"},
+{"zone":"水","chapter":"重夺荆州","intro":"军报 · 建业决战。江岸浅滩可涉，深水需从桥上通过。","name":"建业决战","boss":"孙权","goal":"斩将","brief":"此役关乎全局，直取孙权！","after":"刘备：江东事毕。传令荆州各营，来春会师北上。"},
+{"zone":"北","chapter":"汉旗北还","intro":"大军北上。汉室旧臣在许都等候，你要在魏军合围之前抵达。","name":"祁山初雪","boss":"先锋官","goal":"歼敌","brief":"先探清敌阵，两翼不可冒进。","after":"刘备：各部收兵，查点粮草。"},
+{"zone":"北","chapter":"汉旗北还","intro":"军报 · 长安破关。北地开阔，慎防敌骑迂回后阵。","name":"长安破关","boss":"先锋官","goal":"斩将","brief":"擒贼先擒王，击溃敌军主将！","after":"刘备：敌将败走，追兵已撤。"},
+{"zone":"北","chapter":"汉旗北还","intro":"军报 · 虎牢鏖兵。北地开阔，慎防敌骑迂回后阵。","name":"虎牢鏖兵","boss":"先锋官","goal":"坚守","brief":"援军六回合后到达，务必留住一支队伍！","after":"刘备：援兵已至，营寨保住了。"},
+{"zone":"北","chapter":"汉旗北还","intro":"军报 · 洛阳围城。北地开阔，慎防敌骑迂回后阵。","name":"洛阳围城","boss":"先锋官","goal":"歼敌","brief":"趁敌营未稳，逐一击破。","after":"刘备：此地已定，整军再进。"},
+{"zone":"北","chapter":"汉旗北还","intro":"军报 · 许都决战。北地开阔，慎防敌骑迂回后阵。","name":"许都决战","boss":"曹操","goal":"斩将","brief":"此役关乎全局，直取曹操！","after":"刘备：此战告捷，诸军论功行赏！"}
+],
+[
+{"zone":"水","chapter":"江东承业","intro":"兄长留下六郡。沿江水寨尚未归心，先稳住吴郡的渡头。","name":"吴郡初令","boss":"先锋官","goal":"歼敌","brief":"先探清敌阵，两翼不可冒进。","after":"孙权：各部收兵，查点粮草。"},
+{"zone":"水","chapter":"江东承业","intro":"军报 · 会稽平乱。江岸浅滩可涉，深水需从桥上通过。","name":"会稽平乱","boss":"先锋官","goal":"斩将","brief":"擒贼先擒王，击溃敌军主将！","after":"孙权：敌将败走，追兵已撤。"},
+{"zone":"水","chapter":"江东承业","intro":"军报 · 丹阳山营。江岸浅滩可涉，深水需从桥上通过。","name":"丹阳山营","boss":"先锋官","goal":"坚守","brief":"守住丹阳六回合，等子义从山后赶来。","after":"孙权：援兵已至，营寨保住了。"},
+{"zone":"水","chapter":"江东承业","intro":"军报 · 豫章水寨。江岸浅滩可涉，深水需从桥上通过。","name":"豫章水寨","boss":"先锋官","goal":"歼敌","brief":"趁敌营未稳，逐一击破。","after":"孙权：此地已定，整军再进。"},
+{"zone":"水","chapter":"江东承业","intro":"军报 · 柴桑立威。江岸浅滩可涉，深水需从桥上通过。","name":"柴桑立威","boss":"山越渠帅","goal":"斩将","brief":"此役关乎全局，直取山越渠帅！","after":"孙权：此战告捷，诸军论功行赏！"},
+{"zone":"水","chapter":"江夏宿怨","intro":"黄祖在江夏设下重重水栅。轻舟迂回，才能打开江面。","name":"夏口探路","boss":"先锋官","goal":"歼敌","brief":"先探清敌阵，两翼不可冒进。","after":"孙权：各部收兵，查点粮草。"},
+{"zone":"水","chapter":"江夏宿怨","intro":"军报 · 沔口试锋。江岸浅滩可涉，深水需从桥上通过。","name":"沔口试锋","boss":"先锋官","goal":"斩将","brief":"擒贼先擒王，击溃敌军主将！","after":"孙权：敌将败走，追兵已撤。"},
+{"zone":"水","chapter":"江夏宿怨","intro":"军报 · 沙洲破栅。江岸浅滩可涉，深水需从桥上通过。","name":"沙洲破栅","boss":"先锋官","goal":"坚守","brief":"援军六回合后到达，务必留住一支队伍！","after":"孙权：援兵已至，营寨保住了。"},
+{"zone":"水","chapter":"江夏宿怨","intro":"军报 · 沿江追船。江岸浅滩可涉，深水需从桥上通过。","name":"沿江追船","boss":"先锋官","goal":"歼敌","brief":"趁敌营未稳，逐一击破。","after":"孙权：此地已定，整军再进。"},
+{"zone":"水","chapter":"江夏宿怨","intro":"军报 · 江夏决战。江岸浅滩可涉，深水需从桥上通过。","name":"江夏决战","boss":"黄祖","goal":"斩将","brief":"此役关乎全局，直取黄祖！","after":"孙权：此战告捷，诸军论功行赏！"},
+{"zone":"水","chapter":"赤壁东风","intro":"北方大军顺水而下。守住柴桑，等到风向逆转再出击。","name":"柴桑点兵","boss":"先锋官","goal":"歼敌","brief":"先探清敌阵，两翼不可冒进。","after":"孙权：各部收兵，查点粮草。"},
+{"zone":"水","chapter":"赤壁东风","intro":"军报 · 樊口会师。江岸浅滩可涉，深水需从桥上通过。","name":"樊口会师","boss":"先锋官","goal":"斩将","brief":"擒贼先擒王，击溃敌军主将！","after":"孙权：敌将败走，追兵已撤。"},
+{"zone":"水","chapter":"赤壁东风","intro":"军报 · 三江探营。江岸浅滩可涉，深水需从桥上通过。","name":"三江探营","boss":"先锋官","goal":"坚守","brief":"援军六回合后到达，务必留住一支队伍！","after":"孙权：援兵已至，营寨保住了。"},
+{"zone":"水","chapter":"赤壁东风","intro":"军报 · 乌林火攻。江岸浅滩可涉，深水需从桥上通过。","name":"乌林火攻","boss":"先锋官","goal":"歼敌","brief":"趁敌营未稳，逐一击破。","after":"孙权：此地已定，整军再进。"},
+{"zone":"水","chapter":"赤壁东风","intro":"军报 · 赤壁截击。江岸浅滩可涉，深水需从桥上通过。","name":"赤壁截击","boss":"曹仁","goal":"斩将","brief":"此役关乎全局，直取曹仁！","after":"周瑜：风助火势，北军已退。让轻舟先救水中的人。"},
+{"zone":"中","chapter":"合肥之门","intro":"北上通道尽在合肥。先探清伏骑，再把攻城器械运过河。","name":"南郡争路","boss":"先锋官","goal":"歼敌","brief":"先探清敌阵，两翼不可冒进。","after":"孙权：各部收兵，查点粮草。"},
+{"zone":"中","chapter":"合肥之门","intro":"军报 · 皖城拔寨。官道与林地交错，留心桥头伏兵。","name":"皖城拔寨","boss":"先锋官","goal":"斩将","brief":"擒贼先擒王，击溃敌军主将！","after":"孙权：敌将败走，追兵已撤。"},
+{"zone":"中","chapter":"合肥之门","intro":"军报 · 濡须拒敌。官道与林地交错，留心桥头伏兵。","name":"濡须拒敌","boss":"先锋官","goal":"坚守","brief":"援军六回合后到达，务必留住一支队伍！","after":"孙权：援兵已至，营寨保住了。"},
+{"zone":"中","chapter":"合肥之门","intro":"军报 · 逍遥津退路。官道与林地交错，留心桥头伏兵。","name":"逍遥津退路","boss":"先锋官","goal":"歼敌","brief":"趁敌营未稳，逐一击破。","after":"孙权：此地已定，整军再进。"},
+{"zone":"中","chapter":"合肥之门","intro":"军报 · 合肥冲阵。官道与林地交错，留心桥头伏兵。","name":"合肥冲阵","boss":"张辽","goal":"斩将","brief":"此役关乎全局，直取张辽！","after":"孙权：此战告捷，诸军论功行赏！"},
+{"zone":"山","chapter":"山越归附","intro":"后方山民断了粮路。清理险道，护送工匠重建通往丹阳的桥梁。","name":"鄱阳山路","boss":"先锋官","goal":"歼敌","brief":"先探清敌阵，两翼不可冒进。","after":"孙权：各部收兵，查点粮草。"},
+{"zone":"山","chapter":"山越归附","intro":"军报 · 新都峭壁。山路难行，步卒比骑兵更利于抢占高处。","name":"新都峭壁","boss":"先锋官","goal":"斩将","brief":"擒贼先擒王，击溃敌军主将！","after":"孙权：敌将败走，追兵已撤。"},
+{"zone":"山","chapter":"山越归附","intro":"军报 · 丹阳谷口。山路难行，步卒比骑兵更利于抢占高处。","name":"丹阳谷口","boss":"先锋官","goal":"坚守","brief":"援军六回合后到达，务必留住一支队伍！","after":"孙权：援兵已至，营寨保住了。"},
+{"zone":"山","chapter":"山越归附","intro":"军报 · 泾县筑桥。山路难行，步卒比骑兵更利于抢占高处。","name":"泾县筑桥","boss":"先锋官","goal":"歼敌","brief":"趁敌营未稳，逐一击破。","after":"孙权：此地已定，整军再进。"},
+{"zone":"山","chapter":"山越归附","intro":"军报 · 皖南平寨。山路难行，步卒比骑兵更利于抢占高处。","name":"皖南平寨","boss":"山越渠帅","goal":"斩将","brief":"此役关乎全局，直取山越渠帅！","after":"孙权：此战告捷，诸军论功行赏！"},
+{"zone":"水","chapter":"白衣渡江","intro":"荆州守备空虚。扮作商旅渡江，抢下沿途烽火台。","name":"陆口潜行","boss":"先锋官","goal":"歼敌","brief":"先探清敌阵，两翼不可冒进。","after":"孙权：各部收兵，查点粮草。"},
+{"zone":"水","chapter":"白衣渡江","intro":"军报 · 公安夺烽。江岸浅滩可涉，深水需从桥上通过。","name":"公安夺烽","boss":"先锋官","goal":"斩将","brief":"擒贼先擒王，击溃敌军主将！","after":"孙权：敌将败走，追兵已撤。"},
+{"zone":"水","chapter":"白衣渡江","intro":"军报 · 江陵突袭。江岸浅滩可涉，深水需从桥上通过。","name":"江陵突袭","boss":"先锋官","goal":"坚守","brief":"援军六回合后到达，务必留住一支队伍！","after":"孙权：援兵已至，营寨保住了。"},
+{"zone":"水","chapter":"白衣渡江","intro":"军报 · 麦城断道。江岸浅滩可涉，深水需从桥上通过。","name":"麦城断道","boss":"先锋官","goal":"歼敌","brief":"趁敌营未稳，逐一击破。","after":"孙权：此地已定，整军再进。"},
+{"zone":"水","chapter":"白衣渡江","intro":"军报 · 临沮截军。江岸浅滩可涉，深水需从桥上通过。","name":"临沮截军","boss":"关羽","goal":"斩将","brief":"此役关乎全局，直取关羽！","after":"孙权：此战告捷，诸军论功行赏！"},
+{"zone":"山","chapter":"夷陵烈焰","intro":"蜀军连营数十里。由山路绕行，打断蜀军补给。","name":"巫峡入口","boss":"先锋官","goal":"歼敌","brief":"先探清敌阵，两翼不可冒进。","after":"孙权：各部收兵，查点粮草。"},
+{"zone":"山","chapter":"夷陵烈焰","intro":"军报 · 猇亭坚守。山路难行，步卒比骑兵更利于抢占高处。","name":"猇亭坚守","boss":"先锋官","goal":"斩将","brief":"擒贼先擒王，击溃敌军主将！","after":"孙权：敌将败走，追兵已撤。"},
+{"zone":"山","chapter":"夷陵烈焰","intro":"军报 · 夷道解围。山路难行，步卒比骑兵更利于抢占高处。","name":"夷道解围","boss":"先锋官","goal":"坚守","brief":"援军六回合后到达，务必留住一支队伍！","after":"孙权：援兵已至，营寨保住了。"},
+{"zone":"山","chapter":"夷陵烈焰","intro":"军报 · 火烧连营。山路难行，步卒比骑兵更利于抢占高处。","name":"火烧连营","boss":"先锋官","goal":"歼敌","brief":"趁敌营未稳，逐一击破。","after":"孙权：此地已定，整军再进。"},
+{"zone":"山","chapter":"夷陵烈焰","intro":"军报 · 白帝城下。山路难行，步卒比骑兵更利于抢占高处。","name":"白帝城下","boss":"赵云","goal":"斩将","brief":"此役关乎全局，直取赵云！","after":"孙权：此战告捷，诸军论功行赏！"},
+{"zone":"山","chapter":"逆流取蜀","intro":"架空分支。水师转入蜀地，上游山道只容步卒并肩而行。","name":"永安水门","boss":"先锋官","goal":"歼敌","brief":"先探清敌阵，两翼不可冒进。","after":"孙权：各部收兵，查点粮草。"},
+{"zone":"山","chapter":"逆流取蜀","intro":"军报 · 巴郡争渡。山路难行，步卒比骑兵更利于抢占高处。","name":"巴郡争渡","boss":"先锋官","goal":"斩将","brief":"擒贼先擒王，击溃敌军主将！","after":"孙权：敌将败走，追兵已撤。"},
+{"zone":"山","chapter":"逆流取蜀","intro":"军报 · 江州山垒。山路难行，步卒比骑兵更利于抢占高处。","name":"江州山垒","boss":"先锋官","goal":"坚守","brief":"援军六回合后到达，务必留住一支队伍！","after":"孙权：援兵已至，营寨保住了。"},
+{"zone":"山","chapter":"逆流取蜀","intro":"军报 · 雒城会兵。山路难行，步卒比骑兵更利于抢占高处。","name":"雒城会兵","boss":"先锋官","goal":"歼敌","brief":"趁敌营未稳，逐一击破。","after":"孙权：此地已定，整军再进。"},
+{"zone":"山","chapter":"逆流取蜀","intro":"军报 · 成都决战。山路难行，步卒比骑兵更利于抢占高处。","name":"成都决战","boss":"刘备","goal":"斩将","brief":"此役关乎全局，直取刘备！","after":"孙权：蜀地初定，莫扰百姓。留下守将，大军还师淮上。"},
+{"zone":"北","chapter":"大江以北","intro":"北方骑兵列阵中原。把弓手部署在林边，掩护大军挺进许都。","name":"寿春突袭","boss":"先锋官","goal":"歼敌","brief":"先探清敌阵，两翼不可冒进。","after":"孙权：各部收兵，查点粮草。"},
+{"zone":"北","chapter":"大江以北","intro":"军报 · 淮南平野。北地开阔，慎防敌骑迂回后阵。","name":"淮南平野","boss":"先锋官","goal":"斩将","brief":"擒贼先擒王，击溃敌军主将！","after":"孙权：敌将败走，追兵已撤。"},
+{"zone":"北","chapter":"大江以北","intro":"军报 · 汝水夜渡。北地开阔，慎防敌骑迂回后阵。","name":"汝水夜渡","boss":"先锋官","goal":"坚守","brief":"援军六回合后到达，务必留住一支队伍！","after":"孙权：援兵已至，营寨保住了。"},
+{"zone":"北","chapter":"大江以北","intro":"军报 · 颍川合围。北地开阔，慎防敌骑迂回后阵。","name":"颍川合围","boss":"先锋官","goal":"歼敌","brief":"趁敌营未稳，逐一击破。","after":"孙权：此地已定，整军再进。"},
+{"zone":"北","chapter":"大江以北","intro":"军报 · 许都决战。北地开阔，慎防敌骑迂回后阵。","name":"许都决战","boss":"曹操","goal":"斩将","brief":"此役关乎全局，直取曹操！","after":"孙权：此战告捷，诸军论功行赏！"}
+]
+]</script>
+<script>
+'use strict'
+const $=s=>document.querySelector(s),app=$('#app'),dlg=$('#dlg'),factions=['魏','蜀','吴'],leaders=['曹操','刘备','孙权'],colors=['#75b7ea','#81c593','#ea9781']
+const hero={};function H(n,j,w){hero[n]={n,j,w:w.split(' ').map(z=>({type:z[0],name:z.slice(1)}))}}
+
+// 一、数据配置。字段：姓名 兵系 武智统敏运（各两位） 入队前需通关数 兵刃
+const lists=[
+`曹操 0 7296988792 0 剑倚天剑 剑青釭剑 弓逐鹿弓
+夏侯惇 1 9168898178 0 枪破阵枪 刀独目斩
+曹仁 3 8665947873 0 刀镇城刀
+夏侯渊 2 8967919482 1 弓疾风弓 刀征西刀
+荀彧 4 2498957691 2 策王佐简
+典韦 3 9747838281 3 戟双铁戟
+许褚 3 9642788478 4 刀虎痴刀
+曹洪 1 8160837284 5 枪金背枪
+程昱 4 3493877268 6 策十面策
+乐进 3 8466878677 7 剑先登剑
+于禁 3 7877896862 8 戟肃军戟
+郭嘉 4 2499928558 9 策十胜简
+张辽 1 9386949290 10 刀钩镰刀 弓雁门弓
+徐晃 3 9179938276 11 斧开山斧
+荀攸 4 2596947078 12 策十二奇策
+张郃 1 9082928880 13 枪巧变枪
+贾诩 4 2698937096 14 策藏锋简
+曹休 3 8245837274 15 枪玄铁枪
+李典 2 7885868277 16 弓博望弓
+满宠 0 6689917483 17 剑固垒剑
+庞德 1 9471868571 18 刀截江刀
+文聘 5 8376898277 19 剑江夏剑
+曹丕 0 7285847786 20 剑流彩剑
+曹彰 1 9257858879 21 戟黄须戟
+甄宓 4 3085808179 22 策洛水琴
+王双 3 8843807271 24 刀流星刀
+郭淮 2 8287908383 26 弓镇西弓
+陈群 4 2887837375 28 策九品简
+邓艾 1 8796968874 30 枪渡阴枪
+钟会 4 5493918172 32 策镇西策`,
+`刘备 0 7684938299 0 剑双股剑 弓昭烈弓
+关羽 1 9879958982 0 刀青龙偃月刀
+张飞 3 9952908877 0 枪丈八蛇矛
+赵云 1 9786919893 3 枪龙胆亮银枪 剑青釭剑 弓白马弓
+简雍 4 3277737786 4 策谈锋简
+糜竺 4 3476756890 5 策济军简
+孙乾 0 4582777282 6 剑使节剑
+糜芳 3 6853697270 7 刀守营刀
+关平 1 8266818475 8 刀青锋刀
+周仓 3 8556798075 9 刀护主刀
+刘封 1 8066808271 10 枪先锋枪
+徐庶 4 6595898172 11 策八门简
+诸葛亮 4 3999998092 14 策朱雀羽扇
+伊籍 4 2986827677 16 策荆襄简
+陈到 3 8774878384 17 枪白毦枪
+马良 4 3190867277 20 策白眉简
+魏延 3 9376928672 24 刀子午刀
+黄忠 2 9467908979 25 弓落日弓 刀赤血刀
+庞统 4 3498977959 26 策凤雏扇
+法正 4 3894937879 27 策奇谋简
+马超 1 9765929782 28 枪虎头湛金枪
+马岱 1 8573858581 29 刀西凉刀
+严颜 2 8567887776 30 弓巴郡弓 刀金环刀
+黄权 4 5489877678 31 策江防简
+王平 3 7984917878 32 戟无当戟
+关兴 1 8869838778 33 刀寒月刀
+张苞 3 8963838679 34 枪破军矛
+姜维 1 9395949184 35 枪麒麟枪 弓天水弓
+马谡 4 6485787763 36 策街亭策
+廖化 3 7869817885 37 剑长行剑`,
+`孙权 0 6989928496 0 剑紫电剑 弓射虎弓
+周瑜 4 7198999584 0 策白羽扇 策焦尾琴
+黄盖 5 8674878078 0 刀铁脊刀
+程普 5 8378887879 1 枪铁脊蛇矛
+韩当 2 8367838276 2 弓石城弓
+太史慈 2 9478889583 3 弓神亭弓 戟破虏双戟
+张昭 4 3590887279 4 策直谏简
+鲁肃 4 5894927789 5 策榻上策
+周泰 3 9163888677 6 刀百战刀
+蒋钦 5 8270828580 7 刀轻帆刀
+甘宁 5 9478869790 8 刀锦帆刀 弓江潮弓
+吕蒙 5 8191948979 9 剑白衣剑
+凌统 1 8968829078 10 枪旋风枪
+丁奉 5 8873888482 11 刀雪中刀
+徐盛 3 8579888084 12 戟疑城戟
+董袭 5 8259798173 13 斧断索斧
+潘璋 3 8068817869 14 刀临阵刀
+诸葛瑾 4 3988847386 15 策和盟简
+孙尚香 2 8677809291 16 弓枭姬弓 剑红莲剑
+陆逊 4 6397989291 17 策连营策
+孙韶 0 7287868077 18 剑广陵剑
+顾雍 4 3288867381 19 策持重简
+朱然 5 8378878377 20 戟江陵戟
+吕范 4 5486887376 21 策筹粮简
+陆绩 4 2585777584 22 策观星盘
+全琮 1 8169848186 23 枪北征枪
+朱桓 3 8473898079 24 刀拒敌刀
+孙桓 1 8071838377 26 剑夷陵剑
+陆抗 0 7895968580 30 剑西陵剑
+诸葛恪 4 5190898268 32 策东兴策`]
+const catalog=lists.map((s,f)=>s.trim().split(/\r?\n/).filter(r=>r.trim()).map(r=>{
+let [n,j,attr,join,...w]=r.split(' ');H(n,+j,w.join(' '));let v={...hero[n],attr:attr.match(/../g).map(Number),join:+join};hero[n]=v;return v}))
+H('孙坚',3,'刀古锭刀');H('孙策',1,'刀古锭刀 枪霸王枪');H('张角',4,'策太平要术');H('司马懿',4,'策鹤羽扇 剑太极剑')
+const classes=[['校尉','中郎将','大将军'],['轻骑兵','重骑兵','将军'],['轻骑射','重骑射','将军'],['步兵','重步兵','大将军'],['策士','军师','大都督'],['水军','楼船士','水师都督']]
+const passive=['号令·休整加强','奔袭·移动后增伤','神射·三格增伤','坚甲·减伤','奇谋·计策加强','乘潮·水边增伤']
+const arms={剑:[1,1,6],枪:[1,1,7],刀:[1,1,8],戟:[1,1,7],斧:[1,1,8],弓:[2,3,0],策:[1,3,2]}
+const W=12,R=8,sz=80,key='sanguo.one.v1-',dirs=[[1,0],[-1,0],[0,1],[0,-1]],tiles={田:'平地',林:'树林',水:'深水',山:'山崖',道:'官道',桥:'木桥',城:'城池',沙:'黄土',雪:'雪原',坡:'山地',栈:'栈道',村:'村落',滩:'浅滩',湿:'湿地',港:'港湾',关:'关隘',荒:'荒地'}
+const regions={北:'北方平原',中:'中原平川',山:'巴蜀山道',水:'江南水乡',西:'关陇沙原'}
+let S,B,sel=null,auto=false,timer,msg='',feedback='',seed=0,mem={},volatile=false
+let speed=1,state='HOME',mode='',from=null,focus=null,fx=null
+const routes=JSON.parse($('#campaigns').textContent)
+const cfg=()=>routes[S.f][S.k],stage=()=>cfg().name
+const labels=['武','智','统','敏','运']
+function born(h,l=1){
+let {j,n,w}=h,[a,m,d,b,luck]=h.attr||[88,82,87,84,80]
+return {j,n,w,l,t:0,a,m,d,b,luck}}
+function train(u){
+if(u.l>=60)return
+u.l++;let lean=[[2,1],[0,3],[3,0],[0,2],[1,4],[2,3]][u.j]
+;['a','m','d','b','luck'].forEach((k,i)=>u[k]+=1+(rand()<(lean.includes(i)?.66:.28)?1:0))
+if(u.l===20||u.l===40){u.t++;for(let k of ['a','m','d','b','luck'])u[k]+=4}}
+function recruit(){let names=[]
+for(let h of catalog[S.f])if(h.join<=S.k&&!S.army.some(u=>u.n===h.n)){
+let u=born(h);while(u.l<Math.min(60,1+S.k+Math.floor(S.k/3)))train(u)
+S.army.push(u);names.push(u.n);if(S.squad.length<6)S.squad.push(u.n)}
+return names}
+function create(f){seed=801+f;S={f,k:0,won:false,army:[],squad:[]};recruit();B=null}
+function fit(u){u.max=56+Math.floor(u.d*.66)+[12,0,-6,20,-10,6][u.j]+u.t*9;u.move=[3,5,4,3,3,4][u.j];return u}
+const rand=()=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed/4294967296}
+const pos=(x,y)=>y*W+x,X=p=>p%W,Y=p=>Math.floor(p/W),dist=(a,b)=>Math.abs(X(a)-X(b))+Math.abs(Y(a)-Y(b))
+function around(p){return dirs.map(([a,b])=>[X(p)+a,Y(p)+b]).filter(([x,y])=>x>=0&&x<W&&y>=0&&y<R).map(([x,y])=>pos(x,y))}
+function save(){let v=JSON.stringify({S,B});mem[S.f]=v;try{localStorage.setItem(key+S.f,v)}catch{volatile=true}}
+function read(f){try{return JSON.parse(mem[f]||localStorage.getItem(key+f)||'null')}catch{return null}}
+function terrain(reg){let base=({北:S.k%4===3?'雪':'田',西:'沙'})[reg]||'田',a=Array.from({length:96},(_,p)=>{let r=rand();if(X(p)<2||X(p)>9)return base
+return r<.12?'林':r<({山:.54,西:.32,中:.20,水:.15,北:.22}[reg])?'山':base})
+let river=4+Math.floor(rand()*4),rows=[1+Math.floor(rand()*2),5+Math.floor(rand()*2)]
+if(reg==='水'||reg==='中')for(let y=0;y<R;y++){a[pos(river,y)]='水';if(reg==='水')a[pos(river+1,y)]='水'}
+for(let y of rows)for(let x=0;x<W;x++){let p=pos(x,y);a[p]=a[p]==='水'?'桥':'道'}
+for(let y=0;y<R;y++)for(let x of [2,9])a[pos(x,y)]='道'
+for(let x of [3,8])a[pos(x,rows[x===3?0:1])]='城'
+if(/城|关|围|洛阳|许都|成都|下邳|建业|陵|郡|襄阳|合肥/.test(stage()))for(let y=0;y<R;y++)a[pos(8,y)]=rows.includes(y)?'关':'山';let seen=new Set([0]);for(let p of seen)for(let q of around(p))if(!'山水'.includes(a[q]))seen.add(q)
+return a.map((z,i)=>{
+if(!seen.has(i)&&z!=='水')return '山'
+if(z==='道'&&reg==='山')return '栈'
+if(z==='水'&&i%5===0)return '滩'
+if(z==='田'&&reg==='山')return i%4===0?'荒':'坡'
+if(z==='田'&&reg==='水'&&i%4===1)return '湿'
+if(z==='城')return reg==='水'?'港':reg==='山'?'村':reg==='西'?'关':'城'
+return z})}
+function unit(v,p,e,i){return {...v,p,e,id:i,h:v.max,used:false,wi:0}}
+
+// 二、战棋规则与回合
+function battle(){
+seed=2026+S.k*991+S.f*43
+let {zone,goal,boss}=cfg(),map=terrain(zone)
+let units=S.squad.map((n,i)=>unit(fit({...S.army.find(t=>t.n===n)}),[36,13,61,25,73,49][i],false,i))
+let last=goal==='破司马氏',kind=['剑卫','突骑','弩手','戟卫','术士','水兵'],weps=['剑长剑','枪长枪','弓强弓','戟铁戟','策火计','刀水刀']
+let k=S.k,count=Math.min(6,catalog[S.f].filter(h=>h.join<=k).length)+(k>=10?1:0)+(k>=30?1:0)
+for(let i=0;i<count;i++){
+let n=!i?boss:last&&i<3?['','司马师','司马昭'][i]:'',h=hero[n],j=h?h.j:i===2&&zone==='水'?5:(i+k)%5,z=weps[j]
+let v=born(h||{n:n||kind[j],j,w:[{name:z.slice(1),type:z[0]}],attr:[72, j===4?80:55,70,65,60]})
+while(v.l<Math.min(60,1+k+Math.floor(k/3)))train(v)
+for(let f of ['a','m','b','d','luck'])v[f]=Math.floor(v[f]*(i?.83:.95))
+fit(v);v.max=Math.round(v.max*(i?.78:h?1.18:1))
+if(S.hard){v.max=Math.round(v.max*1.54);v.a+=29;v.m+=29;v.d+=24}units.push(unit({...v,chief:!i,tri:last&&i<3},[47,22,70,34,82,58,11,95][i],true,i+6))}
+B={map,units,goal,turn:1,enemy:false,log:'两军列阵，等待军令。',end:'',seed,herbs:3}
+if(zone==='水'&&/赤壁|江|渡|海|船|口|乌林/.test(cfg().name)){for(let y=0;y<R;y++)for(let x of [0,1,9,10,11])if(map[pos(x,y)]==='田')map[pos(x,y)]='滩'}for(let u of units)u.mp=u.j===4?4:1;resetSel()}
+function resetSel(){sel=from=focus=null;mode='攻击';fx=null}
+function terrainCost(u,z){if('山水'.includes(z))return Infinity
+if('坡荒'.includes(z))return u.j===1?3:u.j===3?1:2
+if('滩湿'.includes(z))return u.j===5?1:2
+if(z==='林')return u.j===4?1:2
+if(z==='沙'&&u.j===3)return 2
+return 1}
+function def(z){return '城关港'.includes(z)?20:'林坡村'.includes(z)?15:0}
+const wet=p=>[p,...around(p)].some(x=>'水滩湿港桥'.includes(B.map[x]))
+const alive=()=>B.units.filter(u=>u.h>0),at=p=>alive().find(u=>u.p===p),cl=u=>u.t===2&&u.n==='诸葛亮'?'丞相':u.t===2&&['关羽','马超'].includes(u.n)?'无双将军':classes[u.j][u.t],wp=u=>u.w[u.wi]
+function moves(u){
+let m=new Map([[u.p,0]]),queue=[u.p],occ=new Set(alive().map(t=>t.p))
+while(queue.length){let p=queue.shift()
+for(let q of around(p)){let z=B.map[q],v=m.get(p)+terrainCost(u,z)
+if(v<=u.move&&!occ.has(q)&&!'山水'.includes(z)&&(!m.has(q)||v<m.get(q))){m.set(q,v);queue.push(q)}}}
+return m}
+function valid(p,t,w){let [min,max]=arms[w.type],d=dist(p,t.p);return d>=min&&d<=max}
+
+function strong(w,t,z){return w==='枪'&&(t.j===1||t.j===2||z==='戟')||'刀剑'.includes(w)&&(z==='弓'||t.j===4)||w==='弓'&&([4,5].includes(t.j)||t.t===0&&t.j!==3)||'戟斧'.includes(w)&&((t.t>0&&[1,2,3].includes(t.j))||t.j===3)}
+function adv(u,t,w){return strong(w.type,t,wp(t).type)?20:strong(wp(t).type,u,w.type)?-15:0}
+const clamp=(n,a,b)=>Math.min(b,Math.max(a,Math.round(n)))
+function calc(u,t,w=wp(u),p=u.p,q=t.p,spell='',moved=p!==u.p){
+let magic=w.type==='策'||spell,bonus=spell?0:adv(u,t,w),z=B.map[q]
+let power=magic?u.m:u.a,guard=magic?t.m:t.d
+let value=power*.64-guard*.28+arms[w.type][2]+(spell?7:0)
+if(w.name==='青釭剑')value+=guard*.09
+if(w.name==='太极剑')value+=Math.round(u.m*.16);if(w.name==='焦尾琴')value+=t.j===5?9:0
+if(w.name==='龙胆亮银枪'&&moved)value+=6
+if(w.name==='落日弓'&&dist(p,q)>=3)value+=6
+if(w.name==='青龙偃月刀'&&t.h<t.max*.5)value+=10
+if(w.name==='丈八蛇矛'&&t.j===1)value+=8
+if(w.name==='方天画戟')value+=9
+let env=spell==='火计'&&z==='林'||spell==='水计'&&wet(q)
+let buff=(u.j===1&&moved||u.j===2&&dist(p,q)===3||u.j===4&&magic||u.j===5&&wet(p))?u.t*.1:0
+if(u.j===1&&'田雪道沙'.includes(B.map[p]))buff+=.07
+let dmg=Math.max(5,Math.round(value*(1+bonus/100)*(1-def(z)/100)*(1+buff)*(1-.07*(t.j===3?t.t:0))*(env?1.45:1)))
+return {dmg,bonus,env,hit:spell?clamp(78+(u.m-t.m)*.38,40,99):clamp(90+(u.b-t.b)*.32,56,99),crit:clamp(6+(u.luck+u.b-t.b)*.07,3,28),twice:spell?0:clamp(6+(u.b-t.b)*.3,1,27)}
+}
+function check(u,t,w,i){return i?u.mp>0&&dist(u.p,t.p)<=3:valid(u.p,t,w)}
+function act(u,p,t,i,spell='',moved=p!==u.p,item=false){
+if(!u||u.h<=0||u.used||u.e!==B.enemy||B.end||!moves(u).has(p)||!u.w[i])return false
+if(t&&(t.h<=0||at(t.p)!==t||t.e===u.e||!(spell?u.mp>0&&dist(p,t.p)<=3:valid(p,t,u.w[i]))))return false
+if(item&&B.herbs<1)return false
+seed=B.seed;u.wi=i;u.p=p;u.used=true
+if(t){
+let r=calc(u,t,wp(u),p,t.p,spell,moved),hit=rand()*100<r.hit,crit=hit&&rand()*100<r.crit,dbl=hit&&rand()*100<r.twice,d=hit?Math.round(r.dmg*(crit?1.5:1)*(dbl?2:1)):0
+if(spell)u.mp--
+t.h=Math.max(0,t.h-d)
+let ret=t.h&&!spell&&valid(t.p,u,wp(t))?Math.ceil(calc(t,u).dmg*.42):0
+u.h=Math.max(0,u.h-ret)
+let drop=!t.h&&!u.e&&rand()*100<Math.min(48,u.luck*.23)
+if(drop)B.herbs++
+fx={src:u.p,p:t.p,s:d?'−'+d:'闪避'}
+B.log=u.n+' · '+(spell||wp(u).name)+' → '+t.n+' '+(crit?'暴击':'')+(dbl?'连击':'')+fx.s+(t.h?'':'　击破')+(ret?'　反击 −'+ret:'')+(drop?'　金疮药 +1':'')
+}else{
+let rec=item?Math.ceil(u.max*.55):!moved?Math.ceil(u.max*(.12+(u.j===0?u.t*.06:0))):0
+if(item)B.herbs--
+u.h=Math.min(u.max,u.h+rec);B.log=u.n+(item?'使用金疮药':!moved?'原地休整':'移至'+tiles[B.map[p]])}
+B.seed=seed
+if(!endcheck()&&!alive().some(t=>t.e===B.enemy&&!t.used))advance()
+return true}
+function endcheck(){let a=alive(),es=a.filter(t=>t.e),win=!es.length||B.goal==='斩将'&&!es.some(t=>t.chief)||B.goal==='破司马氏'&&!es.some(t=>t.tri)
+if(!a.some(t=>!t.e))B.end='败'
+else if(win)B.end='胜'
+return B.end}
+function advance(){
+if(B.enemy){
+if(B.goal==='坚守'&&B.turn>=6){B.end='胜';return}
+if(B.turn>=35){B.timeout=true;B.end='败';return}
+B.turn++}
+B.enemy=!B.enemy
+for(let t of alive())if(t.e===B.enemy){t.used=false;if('城村港关'.includes(B.map[t.p]))t.h=Math.min(t.max,t.h+Math.ceil(t.max*.12))}
+}
+function ai(){
+let us=alive().filter(t=>t.e===B.enemy&&!t.used),them=alive().filter(t=>t.e!==B.enemy)
+let best=-1e6,order
+for(let u of us){
+let range=moves(u)
+for(let t of them)for(let [p,c] of range)for(let i=0;i<u.w.length;i++){
+let w=u.w[i];if(!valid(p,t,w))continue
+let rr=calc(u,t,w,p),d=rr.dmg,v=(rr.bonus===20?9:0)+(1-t.h/t.max)*18+Math.min(t.h,d)+(t.h<=d?130:0)+(t.chief&&B.goal==='斩将'?36:0)-(valid(t.p,{p},wp(t))?10:0)+(B.map[p]==='林'?4:B.map[p]==='城'?7:0)-c*.2
+if(v>best){order=[u,p,t,i];best=v}}
+}
+if(!order){
+let u=us[0],cost=new Map(them.map(t=>[t.p,0])),q=them.map(t=>t.p)
+for(let p of q)for(let n of around(p))if(!cost.has(n)&&!'山水'.includes(B.map[n])){cost.set(n,cost.get(p)+1);q.push(n)}
+for(let [p,c] of moves(u)){let v=-cost.get(p)-c*.01;if(v>best){best=v;order=[u,p,null,0]}}
+}
+if(!order||!act(...order))throw Error('AI无效行动')}
+
+function reward(){
+seed=B.seed;let out=[]
+for(let u of S.army){let v={...u};train(u);if(S.k%3===2)train(u)
+if(u.l!==v.l)out.push({name:u.n,up:v.t!==u.t,text:cl(u)+' '+u.l+'级　'+['a','m','d','b','luck'].map((k,i)=>labels[i]+'+'+(u[k]-v[k])).join(' ')})}
+S.k++;S.won=S.k>=routes[S.f].length;let names=recruit();B=null;return {out,names}}
+function goal(){return B.goal==='坚守'?'存活 6 回合':B.goal==='歼敌'?'全歼敌军':B.goal==='斩将'?'击破'+B.units.find(x=>x.chief).n:'击破司马懿父子'}
+// 三、绘制：像素武将、战场与战果
+let g
+function box(x,y,w,h,c){g.fillStyle=c;g.fillRect(x,y,w,h)}
+function word(s,x,y,n,c='#fff2ca',a='center'){g.fillStyle=c;g.textAlign=a;g.font='bold '+n+'px "Microsoft YaHei",sans-serif';g.fillText(s,x,y)}
+function poly(c,...points){g.beginPath();points.forEach(([x,y])=>g.lineTo(x,y));g.closePath();g.fillStyle=c;g.fill()}
+function circle(x,y,r,c){g.beginPath();g.arc(x,y,r,0,Math.PI*2);g.fillStyle=c;g.fill()}
+// 使用离线内嵌图集，Canvas 按格提取
+const atlas=Array.from({length:4},()=>new Image())
+const originals='曹操 刘备 孙权 关羽 张飞 赵云 黄忠 诸葛亮 夏侯惇 典韦 周瑜 甘宁 剑卫 突骑 弩手 司马懿 吕布 孙尚香 甄宓 马超 夏侯渊 荀彧 张辽 许褚 曹仁 黄盖 太史慈 陆逊 司马师 司马昭 袁绍 张角'.split(' ')
+function iconIndex(n,j){let id=originals.indexOf(n);return id>=0?id:([12,13,14,12,15,11][j]??12)}
+function blit(ctx,n,j,x,y,size,face=0,flip=false){
+ let slot=iconIndex(n,j),img=atlas[face+(slot>=16?2:0)];if(!img.naturalWidth)return
+ let id=slot%16,w=img.naturalWidth/4,h=img.naturalHeight/4
+ ctx.save();ctx.imageSmoothingEnabled=true;ctx.imageSmoothingQuality='high'
+ ctx.translate(x,y);if(flip)ctx.scale(-1,1)
+ let row=id>>2,dy=slot>=16?row*h+6:face?[6,312,623,931][row]*img.naturalHeight/1248:row*h
+ ctx.drawImage(img,(id%4)*w+4,dy,w-8,face?img.naturalHeight*300/1248:h-2,-size/2,-size/2,size,size);ctx.restore()
+}
+let lastPick=0;function previewUnit(i=0){
+ let u=S.army[i],p=$('#campPic');if(!p||!u)return
+ let c=p.getContext('2d');c.clearRect(0,0,320,190);blit(c,u.n,u.j,160,95,190,1)
+ $('#previewStats').innerHTML='<h3>'+u.n+'　'+cl(u)+'</h3>'+['a','m','d','b','luck'].map((k,i)=>'<div>'+['武力','智力','统率','敏捷','运气'][i]+'<div class=meter><span style="width:'+Math.min(100,100*u[k]/Math.max(100,100+u.l*1.5))+'%"></span></div>'+u[k]+'</div>').join('')+'<small>'+u.w.map(w=>w.name).join(' · ')+'</small>'
+}
+function portrait(c,f){
+g=c.getContext('2d');let sets=[['#172639','#cbca9a','#486577'],['#132b28','#e3cb86','#436650'],['#522220','#feb665','#833e2a']][f]
+let sky=g.createLinearGradient(0,0,0,340);sky.addColorStop(0,sets[0]);sky.addColorStop(.75,sets[1]);sky.addColorStop(1,sets[0]);box(0,0,544,340,sky);circle(395,125,78,'#ffe8ad')
+for(let i=0;i<3;i++){for(let x=0;x<544;x++){let y=Math.floor(180+32*i+Math.sin(x/44+i)*24+Math.sin(x/53)*18+Math.sin(x/6)*3);box(x,y,1,340-y,[sets[2],sets[0],'#201611'][i])}}
+for(let x of [36,89,435,489]){let h=x%37;box(x,115+h,3,175,'#201b17');box(x+2,120+h,38,74,sets[2]);box(x+3,121+h,36,3,'#e7c985');word(factions[f],x+21,169+h,29)}
+blit(g,leaders[f],0,272,176,329,1)}
+let cached,ground
+function scenery(){
+if(cached===B.map)return
+cached=B.map;ground=document.createElement('canvas');ground.width=960;ground.height=640
+let prev=g;g=ground.getContext('2d')
+let z=101+S.k+S.f*100,r=()=>{z=(z*16807)%2147483647;return z/2147483647}
+let zone=cfg().zone,grass={北:'#a7ac86',山:'#778444',西:'#ad8959',水:'#74804a',中:'#8d924d'}[zone]
+let tint={田:grass,雪:S.k%4===3?'#c2c5ba':'#a6a16a',林:'#516532',道:'#aa8e5d',水:'#255257',城:'#a9946b',桥:'#345b5a',山:'#6e713f',村:'#9d905d',坡:'#7b854a',沙:'#b89863',关:'#907048',栈:'#a08056',湿:'#61714d',荒:'#927748',港:'#838464',滩:'#407474'}
+let field=B.map.map(v=>tint[v])
+for(let y=0;y<640;y+=2)for(let x=0;x<960;x+=2){
+let idx=pos(Math.max(0,Math.min(11,Math.floor((x+Math.sin(y*.12)*3+8*r()-4)/80))),Math.max(0,Math.min(7,Math.floor((y+Math.sin(x*.11)*3+r()*10-5)/80))))
+box(x,y,2,2,field[idx])
+let shade=Math.sin(x/14+y/17)*.05+Math.cos(x/35-y/26)*.05+Math.sin(y/6+x/19)*.03+(r()-.5)*.24
+g.globalAlpha=Math.abs(shade);box(x,y,2,2,shade<0?'#100f09':'#ffffe1');g.globalAlpha=1}
+let siege=/城|关|围|洛阳|许都|成都|下邳|建业|陵|郡|襄阳|合肥/.test(stage())
+for(let p=0;p<96;p++){
+g.save();g.translate(X(p)*80,Y(p)*80);let v=B.map[p]
+if('水桥港滩'.includes(v)){
+for(let a=0;a<33;a++)box(r()*70,r()*80,r()*12,1,a%2?'#9adae339':'#0c383943')
+for(let side of [-1,1])if(!'水桥港滩'.includes(B.map[p+side]))for(let b=0;b<80;b+=2)box((side===1?70:0)+Math.sin(b*.13)*3,b,3+r()*9,2,'#bcdbc689')
+}else{
+for(let i=0;i<52;i++){let a=r()*77,b=r()*80;box(a,b,1+r()*5,1+r()*2,i%2?'#241e122e':'#eee2ae35')
+if('田林湿坡'.includes(v)){poly('#334517aa',[a-1,b-5],[a+1,b],[a+3,b-3],[a+1,b+2])}}
+}
+if('桥栈'.includes(v)){box(0,13,80,55,'#42311f');for(let i=0;i<10;i++){box(i*8,14,7,50,'#967044');box(i*8,16,2,45,'#bc9769')}
+for(let y of [13,61]){box(0,y,80,3,'#58351a');for(let i=2;i<80;i+=23)box(i,y-5,6,9,'#5b3b22')}}
+if(v==='山'&&siege&&X(p)===8){
+box(10,0,65,80,'#1c150e77');box(14,0,47,80,'#504634')
+for(let i=0;i<8;i++)for(let k=0;k<2;k++){box(15+k*22,10*i,21,9,i%2?'#978566':'#ae9a78');box(15+k*22,10*i,21,1,'#d0bb8b')}
+for(let y=0;y<80;y+=16){box(11,y,8,12,'#726347');box(53,y,8,12,'#776346');box(11,y,8,4,'#e0c998');box(53,y,8,4,'#debd89')}
+}else if('坡山'.includes(v)){
+for(let i=0;i<(v==='山'?9:2);i++){let x=r()*48+16,y=i*5+24,h=v==='山'?22+r()*17:14
+poly('#444231',[x-17,y],[x-8,y-h+6],[x+5,y-h],[x+19,y+3])
+poly('#867d62',[x-14,y-2],[x-7,y-h+6],[x+4,y-h],[x+3,y-8])
+poly('#b6ac8c',[x-7,y-h+6],[x+5,y-h],[x+10,y-h+10],[x,y-h+4])
+for(let a=0;a<12;a++)box(x+r()*13-11,y-r()*12,3,2,'#25261966')}}
+if('林湿'.includes(v))for(let i=0;i<(v==='林'?12:2);i++){
+let x=10+r()*58,y=18+i*5
+box(x,y,5,13,'#49341d')
+for(let a=0;a<4;a++){let j=y-a*6,b=15-a*2;poly(['#223d22','#33552d','#4b7036','#6e8b43'][a],[x-b,j+6],[x+2,j-14],[x+b+4,j+6])
+for(let d=0;d<7;d++)box(x+r()*b-6,j+r()*9-6,4,2,'#bcbb5d66')}}
+if('关港村城'.includes(v)){
+box(7,36,66,34,'#4e3e2b');box(10,36,60,29,'#b29b70')
+for(let a=0;a<4;a++)for(let b=0;b<5;b++)box(10+b*12,42+a*6,11,5,'#806547')
+box(30,45,20,24,'#24170f');circle(40,46,10,'#24170f')
+box(19,19,42,21,'#863823')
+for(let a=21;a<61;a+=7)box(a,20,5,14,'#422b1b')
+for(let y of [7,24]){poly('#29353a',[3,y+9],[18,y+8],[27,y],[53,y],[63,y+8],[77,y+9],[68,y+16],[12,y+16]);for(let j=0;j<10;j++)box(25-j*1.5,y+j,32+j*3,1,j%3?'#434b4e':'#77817a');box(10,y+15,60,2,'#e1ab53')}
+box(36,-1,2,13,'#50351a');box(38,0,16,7,'#a72716')}
+g.strokeStyle='#1b1f1028';g.strokeRect(.5,.5,79,79);g.restore()}
+g=prev}
+
+
+function draw(){
+let c=$('#board');if(!c||!B)return;g=c.getContext('2d');scenery();g.drawImage(ground,0,0)
+let u=sel,can=state==='PLAYER_TURN',ms=u&&can&&from===null?moves(u):null
+for(let p=0;p<96;p++){
+let x=X(p)*80,y=Y(p)*80
+if(ms&&ms.has(p)){box(x,y,80,80,'#0b7cff67');box(x+36,y+36,8,8,'#b8ebfc')}
+if(u&&can&&mode!=='物品'&&p!==u.p&&check(u,{p},wp(u),mode==='攻击'?'':mode)&&!'山水'.includes(B.map[p])){
+g.strokeStyle='#b73525';g.lineWidth=3;g.strokeRect(x+4,y+4,72,72);box(x+4,y+4,72,72,'#f64c3333')}
+}
+for(let a of alive()){
+let x=X(a.p)*80,y=Y(a.p)*80,c=a.e?'#b94336':'#125d82'
+g.save()
+if(a.used&&a.e===B.enemy&& !B.end)g.globalAlpha=.66
+
+g.fillStyle='#15160966';g.beginPath();g.ellipse(x+40,y+53,28,9,0,0,7);g.fill()
+if('滩湿'.includes(B.map[a.p])){
+ box(x+9,y+40,62,19,'#3e291a')
+ for(let i=0;i<8;i++){box(x+11+7*i,y+41,6,16,'#bc8846');box(x+11+7*i,y+42,2,13,'#e0af61')}
+ box(x+10,y+50,60,2,'#65441c')
+}
+blit(g,a.n,a.j,x+40,y+28,61,0,a.e)
+box(x+6,y+56,68,19,a.e?'#641811ec':'#102d49ec')
+word(a.n,x+40,y+71,a.n.length>3?14:16)
+box(x+6,y+75,68,5,'#261914');box(x+6,y+75,Math.ceil(68*a.h/a.max),4,a.e?'#ff7058':'#66ef66')
+if(a.used&&a.e===B.enemy)word('✓',x+12,y+23,23,'white')
+if(a.t&&!a.e){box(x+56,y,22,20,a.t===1?'#497782':'#805519');word(a.t===1?'Ⅱ':'Ⅲ',x+67,y+16,15)}if(a.chief||a.tri){box(x+53,y,24,21,'#872e23');word('帅',x+65,y+17,17)}
+if(a===u||a===focus){g.strokeStyle='#ffe36d';g.lineWidth=5;g.strokeRect(x+3,y+3,74,74)}
+g.restore()}
+if(fx){g.strokeStyle='#ffeba7';g.lineWidth=6;g.beginPath();g.moveTo(X(fx.src)*80+40,Y(fx.src)*80+40);g.lineTo(X(fx.p)*80+40,Y(fx.p)*80+40);g.stroke();let x=X(fx.p)*80,y=Y(fx.p)*80;box(x+5,y+8,70,34,'#341a19ed');word(fx.s,x+40,y+34,23,'#ffd871')}
+}
+
+// 四、交互与状态机
+const btn=(t,f,c='',off=false)=>'<button class="'+c+'" onclick="'+f+'" '+(off?'disabled':'')+'>'+t+'</button>'
+const bar=(n,f)=>'<header><div><strong>三国志</strong><span class=seal>壹 · 〇</span>　'+n+'</div><nav>'+f+'</nav></header>'
+function stop(){clearTimeout(timer);auto=false;fx=null}
+function faces(){if(!B)return;document.querySelectorAll('canvas[data-unit]').forEach(c=>{let u=B.units.find(u=>u.id===+c.dataset.unit);if(u)blit(c.getContext('2d'),u.n,u.j,c.width/2,c.height/2,c.height,1,u.e)})}
+function popup(text,buttons){state='DIALOG';dlg.innerHTML=text+'<div class=wrap>'+buttons+'</div>';if(!dlg.open)dlg.showModal();dlg.scrollTop=0;faces()}
+dlg.oncancel=e=>e.preventDefault()
+function closeD(){if(dlg.open)dlg.close()}
+function resume(){closeD();if(!B)return S&&!S.won?camp():home();resetSel();mountBattle();loop()}
+function home(){lastPick=0;
+stop();closeD();resetSel();state='HOME';B=S=null
+app.innerHTML=bar('单机战棋',btn('玩法说明','help()'))+'<div class=home><small>汉 末 风 云　 ·　 三 路 争 锋</small><h1>三国志</h1><p>选择一方诸侯，改写乱世终局</p><div class=choose>'+leaders.map((n,i)=>{
+let r=read(i),s=r&&r.S;return '<article style="border-top:3px solid '+colors[i]+'"><canvas id=c'+i+' width=544 height=340></canvas><div><div class=row><h2 style="color:'+colors[i]+'">'+n+'</h2><span>'+factions[i]+'　'+routes[i].length+' 关</span></div><p>'+['挟天子，战官渡。平蜀灭吴之后，回师迎战司马氏父子。','桃园三英起兵，北访公孙瓒。收荆入蜀，先下建业再取许都。','承父兄基业，借江河之势。西进巴蜀，北上决战中原。'][i]+'</p><small>'+(s?(s.won?'已通关':'存档 · 第 '+(s.k+1)+' 关 '+routes[i][s.k].name):'初阵 · '+catalog[i].slice(0,3).map(h=>h.n).join(' '))+'</small>'+btn(s&&!s.won?'继续征战':'起兵','start('+i+','+!!s+')','go')+(s&&!s.won?btn('重新起兵','restart('+i+')'):'')+'</div></article>'}).join('')+'</div><small>单机离线 · 三路独立存档 · 架空演义　'+(volatile?'当前浏览器不支持持久存档':'请使用同一浏览器打开，勿清除网站数据')+'</small></div>'
+leaders.forEach((_,i)=>portrait($('#c'+i),i))}
+function restart(i){popup('<h2>重新起兵</h2><p>将覆盖'+leaders[i]+'路线的自动进度。手动存档仍保留。</p>',btn('取消','home()')+btn('确认重开','start('+i+',false)','go'))}
+function start(i,load){
+let r=load&&read(i);if(r&&r.S.won)return restart(i)
+if(r){S=r.S;B=r.B}else{create(i);save()}
+resume()}
+function help(){
+let old=state
+popup('<h2>行军手册</h2><p>点蓝名武将，蓝格可移动，红框是当前位置的攻击范围。可原地出手。移动后可悔棋，确认攻击、用药或待机后行动结束。灰色带勾表示已行动。点红名敌军可查敌情。</p><b>兵刃相克</b><p>枪矛克骑兵与戟，刀剑克弓手与策士，弓克轻甲、策士和水军，戟斧破重甲。主动克制 +20%，仅受克时 −15%。弓只能射 2～3 格。反击造成正常伤害的 42%，计策不受反击。</p><b>地利与用兵</b><p>深水、山崖不可过。林地与山地减伤 15%，城关港减伤 20%。林中火计、水边水计增伤 45%。城、村、港、关在己方回合开始恢复 12%。骑兵在平地、雪原、黄土与道路增伤 7%。原地待机回复兵力，金疮药回复 55%。</p><b>养成</b><p>武力管物攻，智力管计策与策防，统率管护甲和兵力，敏捷影响命中、闪避、暴击与连击，运气影响暴击和掉药。全军过关升级，每三关额外升一级，20、40 级转职，60 级封顶。败退后可重试，武将不会永久损失。</p><small>人物、兵器及战役次序取材于史事和演义，含虚构、架空结局。手机建议横屏。</small>',btn('知道了',old==='HOME'?'home()':'resume()','go'))}
+function attrs(u){return '武 '+u.a+'　智 '+u.m+'　统 '+u.d+'　敏 '+u.b+'　运 '+u.luck}
+function camp(){
+stop();closeD();resetSel();state='CAMP';B=null;save()
+let v=cfg();app.innerHTML=bar(factions[S.f]+' · '+leaders[S.f],btn('本纪','chronicles()')+btn('存档','manual()')+btn('读档','restore()')+btn('玩法','help()')+btn('主界面','home()'))+
+'<div class=layout><main><div class="row top"><h3>第 '+(S.k+1)+' 关　'+v.name+'</h3><b>'+regions[v.zone]+' · '+v.goal+'</b></div><div class=panel><b>第 '+(Math.floor(S.k/5)+1)+' 章　'+v.chapter+'</b><p>'+v.intro+'</p><div class=row><b>点将出阵　'+S.squad.length+'/6</b><small>点击武将切换上阵 · 已招募 '+S.army.length+'/30</small></div><div class=troops>'+S.army.map((u,i)=>'<button onmouseenter="previewUnit('+i+')" onfocus="previewUnit('+i+')" onclick="toggle('+i+')" class="'+(S.squad.includes(u.n)?'on':'')+'" style="padding:7px"><canvas style="margin:auto;width:99px" id=h'+i+' width=150 height=150></canvas>'+(S.squad.includes(u.n)?'✓ ':'')+u.n+'<br><small>'+cl(u)+' · '+u.l+'级</small></button>').join('')+'</div></div></main><aside><canvas id=campPic width=320 height=190 class=bust></canvas><div id=previewStats></div><h3>军议</h3><p>'+(v.speaker||leaders[S.f])+'：'+v.brief+'</p><b>敌将　'+v.boss+'</b><small>难度随关卡变化。挑战模式强化敌方攻防与兵力。</small>'+btn(S.hard?'难度 · 挑战':'难度 · 标准','S.hard=!S.hard;camp()')+btn('查看武将与兵器','book()')+btn('出阵','begin()','go')+'<small>'+(volatile?'无法持久存档，仅本次有效':'已自动保存 · 每线另有一个手动档')+'</small></aside></div>'
+S.army.forEach((u,i)=>{g=$('#h'+i).getContext('2d');blit(g,u.n,u.j,75,75,146)});previewUnit(S.army[lastPick]?lastPick:0)}
+function toggle(i){lastPick=i;let n=S.army[i].n;if(S.squad.includes(n)){if(S.squad.length===1)return;S.squad=S.squad.filter(x=>x!==n)}else if(S.squad.length<6)S.squad.push(n);else return popup('<h2>替换谁上阵？</h2><p>'+n+'将接替一名出阵武将。</p>',S.squad.map((x,j)=>btn(x,'S.squad['+j+']=S.army['+i+'].n;camp()')).join('')+btn('取消','camp()'));camp()}
+function chronicles(){popup('<h2>'+leaders[S.f]+'本纪</h2>'+routes[S.f].map((v,i)=>(i%5===0?'<h3 class=line>'+v.chapter+'</h3>':'')+'<div style="color:'+(i===S.k?'#ffd46c':i<S.k?'#7ed0af':'#b6b9aa')+'">'+(i+1)+'　'+v.name+' · '+v.goal+(v.boss==='先锋官'?'':' · '+v.boss)+'</div>').join(''),btn('返回','camp()','go'));dlg.scrollTop=Math.max(0,S.k*26-100)}
+function book(){popup('<h2>武将列传 · '+factions[S.f]+'</h2>'+catalog[S.f].map(h=>{let u=S.army.find(x=>x.n===h.n);return '<div class=line><b>'+h.n+'</b>　'+(u?cl(u)+' '+u.l+'级':'第 '+h.join+' 关后加入')+'<br><small>'+attrs(u||born(h))+'</small><br>'+h.w.map(w=>w.name).join(' · ')+'</div>'}).join(''),btn('返回','camp()','go'))}
+function manual(){if(!['CAMP','PLAYER_TURN'].includes(state)||auto)return;rollback();save();let id=key+'hand'+S.f;mem[id]=mem[S.f];try{localStorage.setItem(id,mem[id])}catch{volatile=true}popup('<h2>手动存档</h2><p>第 '+(S.k+1)+' 关 · '+stage()+(volatile?'　仅本次有效':'　已保存')+'</p>',btn('返回','resume()','go'))}
+function restore(){if(!['CAMP','PLAYER_TURN'].includes(state)||auto)return;rollback();let id=key+'hand'+S.f,r;try{r=JSON.parse(mem[id]||localStorage.getItem(id)||'null')}catch{}
+popup('<h2>读取手动档</h2><p>'+(r?'将替换当前进度，回到第 '+(r.S.k+1)+' 关。':'这条路线还没有手动档。')+'</p>',btn('取消','resume()')+(r?btn('读取','loadManual()','go'):''))}
+function loadManual(){let id=key+'hand'+S.f,r=JSON.parse(mem[id]||localStorage.getItem(id));S=r.S;B=r.B;save();resume()}
+function begin(){battle();save();mountBattle();popup('<h2>第 '+(S.k+1)+' 关 · '+stage()+'</h2><p>'+cfg().intro+'</p><b>'+(cfg().speaker||leaders[S.f])+'</b><p>'+cfg().brief+'</p><div class=line>胜利　'+goal()+'<br>失败　我方全灭'+(B.goal==='坚守'?'':'或第 35 回合结束仍未达成目标')+'</div>',btn('回营选将','camp()')+btn('开战','resume()','go'))}
+function mountBattle(){
+app.innerHTML=bar(factions[S.f]+' · 第 '+(S.k+1)+' 关',btn('1×','fast()').replace('<button','<button id=fast')+btn('存档','manual()')+btn('读档','restore()')+btn('回营','retreat()')+btn('主界面','leave()'))+
+'<div class=layout><main><div class="row top"><h3>'+stage()+'</h3><b id=turn></b><small>'+goal()+'</small></div><canvas id=board width=960 height=640></canvas><div id=roster class=wrap></div><div id=feed></div></main><aside><div id=side></div><div class=wrap>'+btn('玩法','if(ready()){rollback();help()}')+btn('自动战斗','autoplay()').replace('<button','<button id=auto')+btn('结束回合','finish()','go').replace('<button','<button id=end')+'</div></aside></div>'
+$('#fast').textContent=speed+'×'
+$('#board').onclick=e=>{let a=e.currentTarget.getBoundingClientRect(),x=Math.floor((e.clientX-a.left)*W/a.width),y=Math.floor((e.clientY-a.top)*R/a.height);if(x>=0&&x<W&&y>=0&&y<R)tap(pos(x,y))}
+}
+function ready(){return state==='PLAYER_TURN'&&!auto&&B&&!B.enemy&&!B.end}
+function rollback(){if(sel&&from!==null)sel.p=from;resetSel()}
+function leave(){if(!ready())return;rollback();save();home()}
+function retreat(){if(!ready())return;rollback();popup('<h2>返回军营？</h2><p>本关战斗将从头开始，保留此前通关进度。</p>',btn('继续战斗','resume()')+btn('回营','camp()'))}
+function fast(){speed=speed===1?2:1;$('#fast').textContent=speed+'×'}
+function autoplay(){if(auto){auto=false;$('#auto').textContent='自动战斗';return}if(!ready())return;rollback();auto=true;loop()}
+function finish(){if(!ready())return;popup('<h2>结束我方回合？</h2><p>未确认的移动会撤回。其余武将放弃本回合行动。</p>',btn('取消','cancelDialog()')+btn('确认结束','rollback();closeD();advance();loop()','go'))}
+function cancelDialog(){closeD();state='PLAYER_TURN';update()}
+function loop(){
+clearTimeout(timer);fx=null;resetSel();msg=''
+if(B.end){result();return}
+state=B.enemy?'ENEMY_TURN':'PLAYER_TURN';save();update()
+if(auto||B.enemy)timer=setTimeout(()=>{if(!B.enemy&&!auto)return loop();state='ANIMATING';ai();animate()},(B.enemy?400:270)/speed)}
+function animate(){state='ANIMATING';if(fx&&$('#board').animate)$('#board').animate([{transform:'translateX(0)'},{transform:'translateX(3px)'},{transform:'translateX(0)'}],{duration:145/speed});resetAfter();save();update();timer=setTimeout(loop,320/speed)}
+function resetAfter(){sel=from=focus=null;msg=''}
+function result(){
+stop();let ok=B.end==='胜',n=stage(),v=cfg()
+state=ok?'VICTORY':'DEFEAT';update()
+if(!ok){let timeout=B.timeout;B=null;save();popup('<h2>'+n+' · 失利</h2><p>'+leaders[S.f]+'：收拢残军，再整旗鼓！</p><p>败因：'+(timeout?'未能及时取胜':'我军全军撤退')+'</p>',btn('回营调整','camp()')+btn('再战','closeD();begin()','go'));return}
+let {out,names}=reward();save()
+popup('<h2>'+n+' · 大捷</h2><p>'+v.after+'</p>'+(names.length?'<div class=pill>新将来投　'+names.join('、')+'（可在军营换将）</div>':'')+(S.won?'<h3>'+['洛阳风定，魏旗再立。','汉旗重归许都，蜀道不再孤悬。','江北诸郡来降，江东水师凯旋。'][S.f]+'</h3>':'')+'<div style="max-height:42vh;overflow:auto;margin-top:12px">'+out.map(v=>'<div class=line><b>'+v.name+'</b>　'+(v.up?'<span class=pill>转职！</span>':'')+v.text+'</div>').join('')+'</div>',btn(S.won?'通关 · 返回主界面':'整军赴下一关',S.won?'home()':'camp()','go'))}
+function detail(u){let w=wp(u)
+return '<canvas class=bust width=310 height=184 data-unit='+u.id+'></canvas><div class=row><h3 class="'+(u.e?'red':'pill')+'">'+u.n+'</h3>'+cl(u)+' Lv.'+u.l+'</div><small>'+attrs(u)+'</small><div>兵力 '+u.h+'/'+u.max+'　行动 '+u.move+'　计 '+u.mp+'</div><div class=bar><div style="width:'+u.h/u.max*100+'%"></div></div><small>'+w.name+' · '+[...new Set(arms[w.type].slice(0,2))].join('～')+'格　'+(u.t?passive[u.j]:'')+'</small>'}
+function update(){
+draw()
+$('#turn').textContent='回合 '+B.turn+' / '+(B.goal==='坚守'?6:35)+'　'+(B.enemy?'敌军':'我军')
+$('#auto').textContent=auto?'停止自动':'自动战斗'
+$('#end').disabled=!ready()
+$('#feed').textContent=B.log
+$('#roster').innerHTML=alive().filter(u=>!u.e).map(u=>btn(u.n+'<small>'+u.h+'/'+u.max+'</small>','tap('+u.p+')',u===sel?'on':'',u.used||!ready())).join('')
+let u=sel||focus,s=ready()
+$('#side').innerHTML=(u?detail(u):'<h3>'+regions[cfg().zone]+'</h3><p>我军 '+alive().filter(t=>!t.e).length+'　敌军 '+alive().filter(t=>t.e).length+'　药 '+B.herbs+'</p>')+
+(s&&sel?'<div class=line><small>切换武器</small><div class=wrap>'+sel.w.map((w,i)=>btn(({刀:'⚔',枪:'➶',戟:'⚔',弓:'🏹',策:'📜',剑:'⚔',斧:'🪓'})[w.type]+w.name,'equip('+i+')',sel.wi===i?'on':'')).join('')+'</div></div><div class="line wrap">'+btn('攻击',"setMode(0)",mode==='攻击'?'on':'')+btn('火计','setMode(1)',mode==='火计'?'on':'',!sel.mp)+btn('水计','setMode(2)',mode==='水计'?'on':'',!sel.mp)+btn('用药 '+B.herbs,'rest(true)','',!B.herbs||sel.h===sel.max)+btn('待机','rest(false)')+btn(from!==null?'悔棋':'取消','rollback();msg=\'\';update()')+'</div>':'')+
+'<div class=hint>'+(s?(msg||(sel?(from===null?'蓝格移动，红框攻击。点击敌将查看预测。':'已移动 · 选敌人、用药或待机。'):'点选蓝名武将或下方名册开始行动。')):auto?'自动战斗中，可随时停止。':B.end?'战斗结束':'战斗结算中…')+'</div><div class=info>蓝底 · 可移动　红框 · 射程<br>深水、山崖不可通过。'+(volatile?'存档仅本次有效。':'')+'</div>';faces()}
+function equip(i){if(!ready()||!sel)return;sel.wi=i;setMode(0)}
+function setMode(i){if(!ready()||!sel)return;mode=['攻击','火计','水计'][i];msg=i?mode+' · 三格内选敌，'+(i===1?'林中':'水边')+'增伤 45%':'';update()}
+function rest(item){if(!ready()||!sel)return;if(act(sel,sel.p,null,sel.wi,'',from!==null,item))animate()}
+function tap(p){
+if(!ready()||!Number.isInteger(p)||p<0||p>=96)return
+let t=at(p),z=B.map[p],u=sel
+msg=tiles[z]+'　减伤 '+def(z)+'%'
+if(t&&!t.e&&!t.used){if(t!==sel){rollback();sel=t;msg=''}else msg='当前格 · 可直接攻击或待机'}
+else if(!u){focus=t;msg=t?(t.used?'已经行动':'敌将 · '+wp(t).name):msg}
+else if(t&&t.e){
+if(check(u,t,wp(u),mode==='攻击'?'':mode))return predict(t)
+msg=t.n+'　超出射程，请移动或换武器。'}
+else if(!t&&from===null&&moves(u).has(p)){from=u.p;u.p=p;msg=tiles[z]+'　减伤 '+def(z)+'% · 可悔棋'}
+else msg+=from!==null?'　请先悔棋再移动':'　移动消耗 '+(terrainCost(u,z)===Infinity?'不可通行':terrainCost(u,z))
+update()}
+function predict(t){
+let u=sel,spell=mode==='攻击'?'':mode,r=calc(u,t,wp(u),u.p,t.p,spell,from!==null)
+let ret=!spell&&valid(t.p,u,wp(t))?Math.ceil(calc(t,u).dmg*.42):0
+popup('<h2>'+u.n+' → '+t.n+'</h2>'+detail(t)+'<div class=line><b>'+(spell||wp(u).name)+'</b>　'+(r.bonus>0?'<span class=pill>克制 (+20% 伤害)</span>':r.bonus<0?'<span class=red>被克制 (−15% 伤害)</span>':r.env?'地利 +45%':'')+'</div><p>命中 '+r.hit+'%　暴击 '+r.crit+'%　连击 '+r.twice+'%<br>命中伤害 <b>'+r.dmg+'</b>　敌军存活反击 <b>'+ret+'</b><br>'+tiles[B.map[t.p]]+' · 减伤 '+def(B.map[t.p])+'%</p>',btn('取消','cancelDialog()')+btn('确认出手','strike('+t.id+')','go'))}
+function strike(id){
+let t=B.units.find(v=>v.id===id)
+if(state!=='DIALOG'||!sel||!t||t.h<=0)return
+closeD();if(act(sel,sel.p,t,sel.wi,mode==='攻击'?'':mode,from!==null))animate();else cancelDialog()}
+Promise.all(atlas.map((im,i)=>{im.src='sheet'+i+'.png';return im.decode()})).then(home).catch(home)
+
+if(location.protocol==='https:'&&'serviceWorker' in navigator)navigator.serviceWorker.register('./sw.js').catch(console.warn)
+</script></html>
