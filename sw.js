@@ -1,16 +1,16 @@
-const scope=new URL(self.registration.scope).pathname,key='sanguo-iphone-1.7.3-'+scope
+const scope=new URL(self.registration.scope).pathname,key='sanguo-iphone-1.8.2-'+scope
 self.addEventListener('install',e=>e.waitUntil((async()=>{
 let c=await caches.open(key)
-let r=await fetch('index.html?v=1.7.3',{cache:'reload'})
-if(!r.ok||!(await r.clone().text()).includes('烽烟录 1.7.3'))throw Error('version')
+let r=await fetch('index.html?v=1.8.2',{cache:'reload'})
+if(!r.ok||!(await r.clone().text()).includes('烽烟录 1.8.2'))throw Error('version')
 await c.put('index.html',r)
-await Promise.allSettled(['app.webmanifest','icon192.png','icon.png','music.wav','sword.wav'].map(async p=>{
+await Promise.allSettled(['app.webmanifest','icon192.png','icon.png','sheet0.png','sheet1.png','sheet2.png','sheet3.png'].map(async p=>{
 let ctrl=new AbortController(),timer=setTimeout(()=>ctrl.abort(),12000)
-try{let res=await fetch(p+'?offline=162',{cache:'reload',signal:ctrl.signal});if(res.ok&&res.status===200)await c.put(p,res)}finally{clearTimeout(timer)}
+try{let res=await fetch(p+'?offline=182',{cache:'reload',signal:ctrl.signal});if(res.ok&&res.status===200)await c.put(p,res)}finally{clearTimeout(timer)}
 }))
 await self.skipWaiting()
 })()))
-self.addEventListener('activate',e=>e.waitUntil((async()=>{await self.clients.claim();for(let v of ['1.0','1.0.1','1.6.1','1.6.2','1.6.2b','1.7.0','1.7.1','1.7.2'])await caches.delete('sanguo-iphone-'+v+'-'+scope)})()))
+self.addEventListener('activate',e=>e.waitUntil((async()=>{await self.clients.claim();for(let v of ['1.0','1.0.1','1.6.1','1.6.2','1.6.2b','1.7.0','1.7.1','1.7.2','1.7.3'])await caches.delete('sanguo-iphone-'+v+'-'+scope)})()))
 self.addEventListener('fetch',e=>{let r=e.request;if(r.method!=='GET'||!r.url.startsWith(self.registration.scope)||r.mode!=='navigate'&&new URL(r.url).search&&!r.url.includes('app.webmanifest?'))return
 e.respondWith((async()=>{let c=await caches.open(key),a=await c.match(r.mode==='navigate'?'index.html':r.url.split('?')[0]);if(!a)return fetch(r)
 let m=/^bytes=(\d+)-(\d*)$/.exec(r.headers.get('range')||'');if(!m)return a
